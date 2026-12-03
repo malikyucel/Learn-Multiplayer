@@ -80,4 +80,4 @@ With host and client connected, try it **in the host window**:
 - Forgetting to add the prefab to `DefaultNetworkPrefabs` (NGO usually adds it automatically; check to be sure).
 
 ## Previous / Next
-[← 1.3 – NetworkObject & Lifecycle](../1_3_NetworkObject_Lifecycle/README.md) · Next: 1.5 – NetworkVariable
+[← 1.3 – NetworkObject & Lifecycle](../1_3_NetworkObject_Lifecycle/README.md) · Next: [1.5 – NetworkVariable →](../1_5_NetworkVariable/README.md)
