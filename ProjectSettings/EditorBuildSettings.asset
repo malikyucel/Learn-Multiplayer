@@ -6,8 +6,18 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 99c9720ab356a0642a771bea13969a05
+    path: Assets/Samples/Host Client Connect/Scene/Host Client Connect.unity
+    guid: 5b7c131e255ba9249b48dda5bd529ee7
+  - enabled: 1
+    path: Assets/_Learn/Module01_NGOBasics/1_1_NetworkManager_StartModes/Scenes/1_1_NetworkManager_StartModes.unity
+    guid: bd1d98b1daf788d40aa416abaec12dd1
+  - enabled: 1
+    path: Assets/_Learn/Module01_NGOBasics/1_3_NetworkObject_Lifecycle/Scenes/1_3_NetworkObject_Lifecycle.unity
+    guid: 3a99531b5d337fa40ac763ed38e8d694
+  - enabled: 1
+    path: Assets/_Learn/Module01_NGOBasics/1_4_Ownership_PlayerMovement/Scenes/1_4_Ownership_PlayerMovement.unity
+    guid: 96800569ad728fd448a235dc53b9d5b9
   m_configObjects:
+    com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
