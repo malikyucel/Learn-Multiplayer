@@ -93,4 +93,4 @@ Sağ üstteki panelde **[K]** var. Bu ayar sadece o pencerede geçerli ve **bağ
 - `string` ya da `List` gibi referans tipleri doğrudan kullanmak. Bunlar için `FixedString64Bytes` ve `NetworkList` var (ileriki derslerde).
 
 ## Önceki / Sonraki
-[← 1.4 – Sahiplik Bayrakları ve Oyuncu Hareketi](../1_4_Ownership_PlayerMovement/README.tr.md) · Sonraki: 1.6 – RPC
+[← 1.4 – Sahiplik Bayrakları ve Oyuncu Hareketi](../1_4_Ownership_PlayerMovement/README.tr.md) · Sonraki: [1.6 – RPC →](../1_6_RPC/README.tr.md)

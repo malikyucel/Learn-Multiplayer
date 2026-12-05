@@ -93,4 +93,4 @@ The top-right panel has **[K]**. It applies only to that window and must be turn
 - Using reference types like `string` or `List` directly. Use `FixedString64Bytes` and `NetworkList` instead (later lessons).
 
 ## Previous / Next
-[← 1.4 – Ownership Flags & Player Movement](../1_4_Ownership_PlayerMovement/README.md) · Next: 1.6 – RPC
+[← 1.4 – Ownership Flags & Player Movement](../1_4_Ownership_PlayerMovement/README.md) · Next: [1.6 – RPC →](../1_6_RPC/README.md)
