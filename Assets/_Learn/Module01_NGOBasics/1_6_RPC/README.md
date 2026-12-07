@@ -85,4 +85,4 @@ Lesson: **never trust the client.** Validate every request on the server. For si
 - Passing reference types (`GameObject`, `string`…) as RPC parameters. Send value types. For objects there's `NetworkObjectReference` (later).
 
 ## Previous / Next
-[← 1.5 – NetworkVariable](../1_5_NetworkVariable/README.md) · Next: Module 1 recap / Module 2
+[← 1.5 – NetworkVariable](../1_5_NetworkVariable/README.md) · Next: [1.7 – Spawn & Despawn →](../1_7_Spawn_Despawn/README.md)

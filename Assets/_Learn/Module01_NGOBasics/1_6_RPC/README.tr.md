@@ -85,4 +85,4 @@ Ders: **Client'a asla güvenme.** Sunucuya gelen her isteği sunucuda kontrol et
 - RPC parametresi olarak referans tipleri (`GameObject`, `string`…) göndermek. Değer tipleri gönder. Nesne için `NetworkObjectReference` var (ileride).
 
 ## Önceki / Sonraki
-[← 1.5 – NetworkVariable](../1_5_NetworkVariable/README.tr.md) · Sonraki: Modül 1 özeti / Modül 2
+[← 1.5 – NetworkVariable](../1_5_NetworkVariable/README.tr.md) · Sonraki: [1.7 – Spawn ve Despawn →](../1_7_Spawn_Despawn/README.tr.md)
