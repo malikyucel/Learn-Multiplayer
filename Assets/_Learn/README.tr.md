@@ -27,8 +27,8 @@ Unity 6 + Netcode for GameObjects (NGO) 2.14 ile adım adım multiplayer. Her de
 ### Modül 2 – Bağlantı ve Oturum
 | # | Ders | Durum |
 |---|---|---|
-| 2.1 | Connection Approval: oyuncuyu kabul/ret, doğma noktası seçmek | ⏳ |
-| 2.2 | Bağlantı kopması: disconnect sebebi, zaman aşımı, yeniden bağlanma | 📋 |
+| 2.1 | [Connection Approval: oyuncuyu kabul/ret, doğma noktası seçmek](Module02_ConnectionSession/2_1_Connection_Approval/Docs/README.tr.md) | ✅ |
+| 2.2 | Bağlantı kopması: disconnect sebebi, zaman aşımı, yeniden bağlanma | ⏳ |
 | 2.3 | Ağ üzerinden sahne yönetimi (NetworkSceneManager) | 📋 |
 | 2.4 | Oyuncu adı: `FixedString` ve `INetworkSerializable` ile kendi veri tiplerin | 📋 |
 | 2.5 | NetworkList: skor tablosu | 📋 |

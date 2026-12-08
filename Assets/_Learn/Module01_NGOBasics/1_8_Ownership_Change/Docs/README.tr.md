@@ -89,4 +89,4 @@ Ders: Spawn gibi (1.7), sahiplik değiştirmek de **sunucunun işi**. Client sad
 - RPC'ye `GameObject` ya da `Crate` göndermeye çalışmak. Ağ nesnesi göndermek için `NetworkObjectReference` kullan.
 
 ## Önceki / Sonraki
-[← 1.7 – Spawn ve Despawn](../../1_7_Spawn_Despawn/Docs/README.tr.md) · Sonraki: 2.1 – Connection Approval · [Tüm dersler](../../../README.tr.md)
+[← 1.7 – Spawn ve Despawn](../../1_7_Spawn_Despawn/Docs/README.tr.md) · Sonraki: [2.1 – Connection Approval →](../../../Module02_ConnectionSession/2_1_Connection_Approval/Docs/README.tr.md) · [Tüm dersler](../../../README.tr.md)

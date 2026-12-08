@@ -89,4 +89,4 @@ Lesson: like spawning (1.7), changing ownership is **the server's job**. The cli
 - Trying to send a `GameObject` or `Crate` in an RPC. Use `NetworkObjectReference` to send network objects.
 
 ## Previous / Next
-[← 1.7 – Spawn & Despawn](../../1_7_Spawn_Despawn/Docs/README.md) · Next: 2.1 – Connection Approval · [All lessons](../../../README.md)
+[← 1.7 – Spawn & Despawn](../../1_7_Spawn_Despawn/Docs/README.md) · Next: [2.1 – Connection Approval →](../../../Module02_ConnectionSession/2_1_Connection_Approval/Docs/README.md) · [All lessons](../../../README.md)

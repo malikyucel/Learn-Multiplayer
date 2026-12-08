@@ -27,8 +27,8 @@ Step-by-step multiplayer with Unity 6 + Netcode for GameObjects (NGO) 2.14. Each
 ### Module 2 – Connection & Session
 | # | Lesson | Status |
 |---|---|---|
-| 2.1 | Connection Approval: accept/reject players, choose spawn points | ⏳ |
-| 2.2 | Disconnects: reasons, timeouts, reconnecting | 📋 |
+| 2.1 | [Connection Approval: accept/reject players, choose spawn points](Module02_ConnectionSession/2_1_Connection_Approval/Docs/README.md) | ✅ |
+| 2.2 | Disconnects: reasons, timeouts, reconnecting | ⏳ |
 | 2.3 | Networked scene management (NetworkSceneManager) | 📋 |
 | 2.4 | Player names: your own data types with `FixedString` and `INetworkSerializable` | 📋 |
 | 2.5 | NetworkList: a scoreboard | 📋 |
