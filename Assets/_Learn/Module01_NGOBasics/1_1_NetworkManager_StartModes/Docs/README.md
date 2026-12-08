@@ -61,4 +61,4 @@ On a host, the events fire **before** `StartHost()` even returns (same frame), b
 - Forgetting to assign the transport on NetworkManager.
 
 ## Next
-[1.3 – NetworkObject & Lifecycle](../1_3_NetworkObject_Lifecycle/README.md)
+[1.3 – NetworkObject & Lifecycle](../../1_3_NetworkObject_Lifecycle/Docs/README.md)

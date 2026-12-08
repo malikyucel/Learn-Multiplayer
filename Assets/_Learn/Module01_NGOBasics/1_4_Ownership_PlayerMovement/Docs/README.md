@@ -2,12 +2,13 @@
 
 > **Module 1 – NGO Basics** · Scene: `Scenes/1_4_Ownership_PlayerMovement.unity` · Scripts: `Scripts/OwnerMovement.cs`, `Scripts/OwnershipBadge.cs` · Prefab: `Prefabs/OwnershipPlayer.prefab`
 > 🇹🇷 Türkçesi: [README.tr.md](README.tr.md)
+> 📝 Student notes (Turkish): [StudentNotes.tr.md](StudentNotes.tr.md)
 
 ## Goal of this lesson
 Every machine has a copy of every player (1.3). So when you press a key, **which cube** should move? In this lesson you use `IsOwner` to control only your own player, and let **NetworkTransform** carry the movement to the other machines.
 
 ## Before you start
-- [1.3 – NetworkObject & Lifecycle](../1_3_NetworkObject_Lifecycle/README.md): spawn, `OnNetworkSpawn`, "every machine has a copy of every player".
+- [1.3 – NetworkObject & Lifecycle](../../1_3_NetworkObject_Lifecycle/Docs/README.md): spawn, `OnNetworkSpawn`, "every machine has a copy of every player".
 
 ## Key ideas
 | Term | In one sentence |
@@ -80,4 +81,4 @@ With host and client connected, try it **in the host window**:
 - Forgetting to add the prefab to `DefaultNetworkPrefabs` (NGO usually adds it automatically; check to be sure).
 
 ## Previous / Next
-[← 1.3 – NetworkObject & Lifecycle](../1_3_NetworkObject_Lifecycle/README.md) · Next: [1.5 – NetworkVariable →](../1_5_NetworkVariable/README.md)
+[← 1.3 – NetworkObject & Lifecycle](../../1_3_NetworkObject_Lifecycle/Docs/README.md) · Next: [1.5 – NetworkVariable →](../../1_5_NetworkVariable/Docs/README.md)

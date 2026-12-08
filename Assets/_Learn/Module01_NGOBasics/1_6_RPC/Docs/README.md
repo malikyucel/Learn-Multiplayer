@@ -2,12 +2,13 @@
 
 > **Module 1 – NGO Basics** · Scene: `Scenes/1_6_RPC.unity` · Scripts: `Scripts/RpcPlayer.cs`, `Scripts/RpcLessonPanel.cs` · Prefab: `Prefabs/RpcPlayer.prefab`
 > 🇹🇷 Türkçesi: [README.tr.md](README.tr.md)
+> 📝 Student notes (Turkish): [StudentNotes.tr.md](StudentNotes.tr.md)
 
 ## Goal of this lesson
 In 1.5 the client couldn't write the server's variable (`colorIndex`): "no write permission". The right way is to **ask** the server. In this lesson you use **RPCs** to run a method on another machine, have the server **validate** the request, and learn the difference between an RPC and a NetworkVariable.
 
 ## Before you start
-- [1.5 – NetworkVariable](../1_5_NetworkVariable/README.md): write permissions, `OnValueChanged`, late join.
+- [1.5 – NetworkVariable](../../1_5_NetworkVariable/Docs/README.md): write permissions, `OnValueChanged`, late join.
 
 ## Key ideas
 | Term | In one sentence |
@@ -85,4 +86,4 @@ Lesson: **never trust the client.** Validate every request on the server. For si
 - Passing reference types (`GameObject`, `string`…) as RPC parameters. Send value types. For objects there's `NetworkObjectReference` (later).
 
 ## Previous / Next
-[← 1.5 – NetworkVariable](../1_5_NetworkVariable/README.md) · Next: [1.7 – Spawn & Despawn →](../1_7_Spawn_Despawn/README.md)
+[← 1.5 – NetworkVariable](../../1_5_NetworkVariable/Docs/README.md) · Next: [1.7 – Spawn & Despawn →](../../1_7_Spawn_Despawn/Docs/README.md)

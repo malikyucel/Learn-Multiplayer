@@ -2,13 +2,14 @@
 
 > **Module 1 – NGO Basics** · Scene: `Scenes/1_8_Ownership_Change.unity` · Scripts: `Scripts/PickupPlayer.cs`, `Scripts/Crate.cs` · Prefabs: `Prefabs/PickupPlayer.prefab`, `Prefabs/Crate.prefab`
 > 🇹🇷 Türkçesi: [README.tr.md](README.tr.md)
+> 📝 Student notes (Turkish): [StudentNotes.tr.md](StudentNotes.tr.md)
 
 ## Goal of this lesson
 So far an object's owner was set at spawn and never changed. In games, items change hands: you pick up a crate, drop it, someone else takes it. In this lesson the server **changes ownership during play**, and the new owner starts controlling the object.
 
 ## Before you start
-- [1.4 – Ownership Flags](../1_4_Ownership_PlayerMovement/README.md): `IsOwner`, NetworkTransform (Owner).
-- [1.5 – NetworkVariable](../1_5_NetworkVariable/README.md) and [1.6 – RPC](../1_6_RPC/README.md).
+- [1.4 – Ownership Flags](../../1_4_Ownership_PlayerMovement/Docs/README.md): `IsOwner`, NetworkTransform (Owner).
+- [1.5 – NetworkVariable](../../1_5_NetworkVariable/Docs/README.md) and [1.6 – RPC](../../1_6_RPC/Docs/README.md).
 
 ## Key ideas
 | Term | In one sentence |
@@ -88,4 +89,4 @@ Lesson: like spawning (1.7), changing ownership is **the server's job**. The cli
 - Trying to send a `GameObject` or `Crate` in an RPC. Use `NetworkObjectReference` to send network objects.
 
 ## Previous / Next
-[← 1.7 – Spawn & Despawn](../1_7_Spawn_Despawn/README.md) · Next: 2.1 – Connection Approval · [All lessons](../../README.md)
+[← 1.7 – Spawn & Despawn](../../1_7_Spawn_Despawn/Docs/README.md) · Next: 2.1 – Connection Approval · [All lessons](../../../README.md)

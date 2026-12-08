@@ -7,7 +7,7 @@
 Understand what makes a GameObject a **network object**, and **when** network information (owner, server/client) becomes valid in its lifecycle.
 
 ## Before you start
-- [1.1 – NetworkManager & Start Modes](../1_1_NetworkManager_StartModes/README.md): starting Host/Client, client ids, connection events.
+- [1.1 – NetworkManager & Start Modes](../../1_1_NetworkManager_StartModes/Docs/README.md): starting Host/Client, client ids, connection events.
 
 ## Key ideas
 | Term | In one sentence |
@@ -46,4 +46,4 @@ With a host and one client, **both** machines have **two** `LifecyclePlayer` obj
 - A `NetworkBehaviour` without a `NetworkObject` above it does nothing on the network.
 
 ## Previous / Next
-[← 1.1 – NetworkManager & Start Modes](../1_1_NetworkManager_StartModes/README.md) · Next: [1.4 – Ownership Flags & Player Movement →](../1_4_Ownership_PlayerMovement/README.md)
+[← 1.1 – NetworkManager & Start Modes](../../1_1_NetworkManager_StartModes/Docs/README.md) · Next: [1.4 – Ownership Flags & Player Movement →](../../1_4_Ownership_PlayerMovement/Docs/README.md)

@@ -2,13 +2,14 @@
 
 > **Module 1 – NGO Basics** · Scene: `Scenes/1_7_Spawn_Despawn.unity` · Scripts: `Scripts/SpawnerPlayer.cs`, `Scripts/NetBall.cs` · Prefabs: `Prefabs/SpawnerPlayer.prefab`, `Prefabs/NetBall.prefab`
 > 🇹🇷 Türkçesi: [README.tr.md](README.tr.md)
+> 📝 Student notes (Turkish): [StudentNotes.tr.md](StudentNotes.tr.md)
 
 ## Goal of this lesson
 So far the only network object was the player, and NGO spawned it automatically. In a real game you create and destroy things like bullets, balls and items **at runtime**. In this lesson the server **spawns** and **despawns** objects, and you see why a client can't do it itself.
 
 ## Before you start
-- [1.3 – NetworkObject & Lifecycle](../1_3_NetworkObject_Lifecycle/README.md): spawn, `OnNetworkSpawn` / `OnNetworkDespawn`.
-- [1.6 – RPC](../1_6_RPC/README.md): the client asks the server for something.
+- [1.3 – NetworkObject & Lifecycle](../../1_3_NetworkObject_Lifecycle/Docs/README.md): spawn, `OnNetworkSpawn` / `OnNetworkDespawn`.
+- [1.6 – RPC](../../1_6_RPC/Docs/README.md): the client asks the server for something.
 
 ## Key ideas
 | Term | In one sentence |
@@ -81,4 +82,4 @@ Lesson: **creating things on the network is the server's job.** The client only 
 - Spawning/despawning very often: each one is a network message. For many things like bullets, **object pooling** comes later.
 
 ## Previous / Next
-[← 1.6 – RPC](../1_6_RPC/README.md) · Next: [1.8 – Changing Ownership →](../1_8_Ownership_Change/README.md)
+[← 1.6 – RPC](../../1_6_RPC/Docs/README.md) · Next: [1.8 – Changing Ownership →](../../1_8_Ownership_Change/Docs/README.md)

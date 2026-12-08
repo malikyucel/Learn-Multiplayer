@@ -2,12 +2,13 @@
 
 > **Module 1 – NGO Basics** · Scene: `Scenes/1_5_NetworkVariable.unity` · Scripts: `Scripts/NetVarPlayer.cs`, `Scripts/NetVarLessonPanel.cs` · Prefab: `Prefabs/NetVarPlayer.prefab`
 > 🇹🇷 Türkçesi: [README.tr.md](README.tr.md)
+> 📝 Student notes (Turkish): [StudentNotes.tr.md](StudentNotes.tr.md)
 
 ## Goal of this lesson
 In 1.4, NetworkTransform synced the position for us. But how do you sync your own data, like **score, health or color**? Answer: **NetworkVariable**. In this lesson you put a variable on the network, decide **who may write it**, and get notified when its value changes.
 
 ## Before you start
-- [1.4 – Ownership Flags & Player Movement](../1_4_Ownership_PlayerMovement/README.md): `IsOwner`, the idea of authority.
+- [1.4 – Ownership Flags & Player Movement](../../1_4_Ownership_PlayerMovement/Docs/README.md): `IsOwner`, the idea of authority.
 
 ## Key ideas
 | Term | In one sentence |
@@ -93,4 +94,4 @@ The top-right panel has **[K]**. It applies only to that window and must be turn
 - Using reference types like `string` or `List` directly. Use `FixedString64Bytes` and `NetworkList` instead (later lessons).
 
 ## Previous / Next
-[← 1.4 – Ownership Flags & Player Movement](../1_4_Ownership_PlayerMovement/README.md) · Next: [1.6 – RPC →](../1_6_RPC/README.md)
+[← 1.4 – Ownership Flags & Player Movement](../../1_4_Ownership_PlayerMovement/Docs/README.md) · Next: [1.6 – RPC →](../../1_6_RPC/Docs/README.md)

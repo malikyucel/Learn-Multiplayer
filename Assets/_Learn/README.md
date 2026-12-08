@@ -6,19 +6,21 @@ Step-by-step multiplayer with Unity 6 + Netcode for GameObjects (NGO) 2.14. Each
 
 **How to study:** open lessons in order → open the scene → Play → **Host** in the editor, **Client** in a Multiplayer Play Mode virtual player → do the README's experiments and Break it step.
 
+**Student notes:** each lesson's `Docs/StudentNotes.tr.md` holds the questions asked during the lesson and their answers (in Turkish). Open them from the "Notes" column below.
+
 ## Status
 ✅ done · ⏳ next · 📋 planned (may change)
 
 ### Module 1 – NGO Basics
-| # | Lesson | Status |
-|---|---|---|
-| 1.1 | [NetworkManager & Start Modes](Module01_NGOBasics/1_1_NetworkManager_StartModes/README.md) | ✅ |
-| 1.3 | [NetworkObject & Lifecycle](Module01_NGOBasics/1_3_NetworkObject_Lifecycle/README.md) | ✅ |
-| 1.4 | [Ownership Flags & Player Movement](Module01_NGOBasics/1_4_Ownership_PlayerMovement/README.md) | ✅ |
-| 1.5 | [NetworkVariable](Module01_NGOBasics/1_5_NetworkVariable/README.md) | ✅ |
-| 1.6 | [RPC](Module01_NGOBasics/1_6_RPC/README.md) | ✅ |
-| 1.7 | [Spawn & Despawn](Module01_NGOBasics/1_7_Spawn_Despawn/README.md) | ✅ |
-| 1.8 | [Changing Ownership (pick up & drop)](Module01_NGOBasics/1_8_Ownership_Change/README.md) | ✅ |
+| # | Lesson | Status | Notes |
+|---|---|---|---|
+| 1.1 | [NetworkManager & Start Modes](Module01_NGOBasics/1_1_NetworkManager_StartModes/Docs/README.md) | ✅ | – |
+| 1.3 | [NetworkObject & Lifecycle](Module01_NGOBasics/1_3_NetworkObject_Lifecycle/Docs/README.md) | ✅ | – |
+| 1.4 | [Ownership Flags & Player Movement](Module01_NGOBasics/1_4_Ownership_PlayerMovement/Docs/README.md) | ✅ | [Notes](Module01_NGOBasics/1_4_Ownership_PlayerMovement/Docs/StudentNotes.tr.md) |
+| 1.5 | [NetworkVariable](Module01_NGOBasics/1_5_NetworkVariable/Docs/README.md) | ✅ | [Notes](Module01_NGOBasics/1_5_NetworkVariable/Docs/StudentNotes.tr.md) |
+| 1.6 | [RPC](Module01_NGOBasics/1_6_RPC/Docs/README.md) | ✅ | [Notes](Module01_NGOBasics/1_6_RPC/Docs/StudentNotes.tr.md) |
+| 1.7 | [Spawn & Despawn](Module01_NGOBasics/1_7_Spawn_Despawn/Docs/README.md) | ✅ | [Notes](Module01_NGOBasics/1_7_Spawn_Despawn/Docs/StudentNotes.tr.md) |
+| 1.8 | [Changing Ownership (pick up & drop)](Module01_NGOBasics/1_8_Ownership_Change/Docs/README.md) | ✅ | [Notes](Module01_NGOBasics/1_8_Ownership_Change/Docs/StudentNotes.tr.md) |
 
 (Number 1.2 was skipped; no lesson is missing.)
 

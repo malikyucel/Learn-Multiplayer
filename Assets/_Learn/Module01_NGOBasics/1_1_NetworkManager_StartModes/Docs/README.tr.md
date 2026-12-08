@@ -61,4 +61,4 @@ Host'ta olaylar, `StartHost()` daha geri dönmeden aynı karede tetiklenir. Sebe
 - NetworkManager'a transport atamayı unutmak.
 
 ## Sonraki ders
-[1.3 – NetworkObject ve Yaşam Döngüsü](../1_3_NetworkObject_Lifecycle/README.tr.md)
+[1.3 – NetworkObject ve Yaşam Döngüsü](../../1_3_NetworkObject_Lifecycle/Docs/README.tr.md)

@@ -2,13 +2,14 @@
 
 > **Modül 1 – NGO Temelleri** · Sahne: `Scenes/1_8_Ownership_Change.unity` · Scriptler: `Scripts/PickupPlayer.cs`, `Scripts/Crate.cs` · Prefab'lar: `Prefabs/PickupPlayer.prefab`, `Prefabs/Crate.prefab`
 > 🇬🇧 English: [README.md](README.md)
+> 📝 Öğrenci notları: [StudentNotes.tr.md](StudentNotes.tr.md)
 
 ## Bu dersin amacı
 Şimdiye kadar bir nesnenin sahibi spawn anında belirleniyordu ve hep öyle kalıyordu. Oyunlarda ise eşyalar el değiştirir: yerden bir kutu alırsın, bırakırsın, başkası alır. Bu derste sunucunun **oyun sırasında sahipliği değiştirmesini** ve yeni sahibin nesneyi kontrol etmeye başlamasını öğreneceksin.
 
 ## Başlamadan önce
-- [1.4 – Sahiplik Bayrakları](../1_4_Ownership_PlayerMovement/README.tr.md): `IsOwner`, NetworkTransform (Owner).
-- [1.5 – NetworkVariable](../1_5_NetworkVariable/README.tr.md) ve [1.6 – RPC](../1_6_RPC/README.tr.md).
+- [1.4 – Sahiplik Bayrakları](../../1_4_Ownership_PlayerMovement/Docs/README.tr.md): `IsOwner`, NetworkTransform (Owner).
+- [1.5 – NetworkVariable](../../1_5_NetworkVariable/Docs/README.tr.md) ve [1.6 – RPC](../../1_6_RPC/Docs/README.tr.md).
 
 ## Temel fikirler
 | Terim | Tek cümleyle |
@@ -88,4 +89,4 @@ Ders: Spawn gibi (1.7), sahiplik değiştirmek de **sunucunun işi**. Client sad
 - RPC'ye `GameObject` ya da `Crate` göndermeye çalışmak. Ağ nesnesi göndermek için `NetworkObjectReference` kullan.
 
 ## Önceki / Sonraki
-[← 1.7 – Spawn ve Despawn](../1_7_Spawn_Despawn/README.tr.md) · Sonraki: 2.1 – Connection Approval · [Tüm dersler](../../README.tr.md)
+[← 1.7 – Spawn ve Despawn](../../1_7_Spawn_Despawn/Docs/README.tr.md) · Sonraki: 2.1 – Connection Approval · [Tüm dersler](../../../README.tr.md)

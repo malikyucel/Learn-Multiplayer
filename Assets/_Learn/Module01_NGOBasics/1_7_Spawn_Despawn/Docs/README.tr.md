@@ -2,13 +2,14 @@
 
 > **Modül 1 – NGO Temelleri** · Sahne: `Scenes/1_7_Spawn_Despawn.unity` · Scriptler: `Scripts/SpawnerPlayer.cs`, `Scripts/NetBall.cs` · Prefab'lar: `Prefabs/SpawnerPlayer.prefab`, `Prefabs/NetBall.prefab`
 > 🇬🇧 English: [README.md](README.md)
+> 📝 Öğrenci notları: [StudentNotes.tr.md](StudentNotes.tr.md)
 
 ## Bu dersin amacı
 Şimdiye kadar ağdaki tek nesne oyuncunun kendisiydi ve onu NGO otomatik spawn ediyordu. Gerçek oyunda mermi, top, eşya gibi şeyleri **oyun çalışırken** yaratır ve yok edersin. Bu derste sunucunun nesne **spawn** etmesini, **despawn** etmesini ve client'ın neden bunu kendisi yapamadığını öğreneceksin.
 
 ## Başlamadan önce
-- [1.3 – NetworkObject ve Yaşam Döngüsü](../1_3_NetworkObject_Lifecycle/README.tr.md): spawn, `OnNetworkSpawn` / `OnNetworkDespawn`.
-- [1.6 – RPC](../1_6_RPC/README.tr.md): client sunucudan bir şey ister.
+- [1.3 – NetworkObject ve Yaşam Döngüsü](../../1_3_NetworkObject_Lifecycle/Docs/README.tr.md): spawn, `OnNetworkSpawn` / `OnNetworkDespawn`.
+- [1.6 – RPC](../../1_6_RPC/Docs/README.tr.md): client sunucudan bir şey ister.
 
 ## Temel fikirler
 | Terim | Tek cümleyle |
@@ -81,4 +82,4 @@ Ders: **Ağda bir şey yaratmak sunucunun işi.** Client sadece ister.
 - Çok sık spawn/despawn: her biri ağ mesajı. Mermi gibi çok sayıdaki şey için ileride **object pooling** kullanılır.
 
 ## Önceki / Sonraki
-[← 1.6 – RPC](../1_6_RPC/README.tr.md) · Sonraki: [1.8 – Sahiplik Değiştirme →](../1_8_Ownership_Change/README.tr.md)
+[← 1.6 – RPC](../../1_6_RPC/Docs/README.tr.md) · Sonraki: [1.8 – Sahiplik Değiştirme →](../../1_8_Ownership_Change/Docs/README.tr.md)

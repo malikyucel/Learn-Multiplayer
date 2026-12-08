@@ -7,7 +7,7 @@
 Bir GameObject'i **ağ nesnesi** yapan şeyin ne olduğunu ve ağ bilgilerinin (sahip, sunucu/client) yaşam döngüsünün **hangi anında** geçerli hâle geldiğini anlamak.
 
 ## Başlamadan önce
-- [1.1 – NetworkManager ve Başlatma Modları](../1_1_NetworkManager_StartModes/README.tr.md): Host/Client başlatma, client id'ler, bağlantı olayları.
+- [1.1 – NetworkManager ve Başlatma Modları](../../1_1_NetworkManager_StartModes/Docs/README.tr.md): Host/Client başlatma, client id'ler, bağlantı olayları.
 
 ## Temel fikirler
 | Terim | Tek cümleyle |
@@ -46,4 +46,4 @@ Bir host ve bir client olduğunda **iki** makinede de **ikişer** `LifecyclePlay
 - Üstünde `NetworkObject` olmayan bir `NetworkBehaviour` ağda hiçbir şey yapmaz.
 
 ## Önceki / Sonraki
-[← 1.1 – NetworkManager ve Başlatma Modları](../1_1_NetworkManager_StartModes/README.tr.md) · Sonraki: [1.4 – Sahiplik Bayrakları ve Oyuncu Hareketi →](../1_4_Ownership_PlayerMovement/README.tr.md)
+[← 1.1 – NetworkManager ve Başlatma Modları](../../1_1_NetworkManager_StartModes/Docs/README.tr.md) · Sonraki: [1.4 – Sahiplik Bayrakları ve Oyuncu Hareketi →](../../1_4_Ownership_PlayerMovement/Docs/README.tr.md)

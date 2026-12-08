@@ -2,12 +2,13 @@
 
 > **Modül 1 – NGO Temelleri** · Sahne: `Scenes/1_4_Ownership_PlayerMovement.unity` · Scriptler: `Scripts/OwnerMovement.cs`, `Scripts/OwnershipBadge.cs` · Prefab: `Prefabs/OwnershipPlayer.prefab`
 > 🇬🇧 English: [README.md](README.md)
+> 📝 Öğrenci notları: [StudentNotes.tr.md](StudentNotes.tr.md)
 
 ## Bu dersin amacı
 Her makinede herkesin bir kopyası var (1.3). Peki klavyeye basınca **hangi küp** hareket etmeli? Bu derste `IsOwner` ile sadece kendi oyuncunu kontrol etmeyi ve hareketi **NetworkTransform** ile diğer makinelere taşımayı öğreneceksin.
 
 ## Başlamadan önce
-- [1.3 – NetworkObject ve Yaşam Döngüsü](../1_3_NetworkObject_Lifecycle/README.tr.md): spawn, `OnNetworkSpawn`, "her makinede her oyuncunun kopyası var".
+- [1.3 – NetworkObject ve Yaşam Döngüsü](../../1_3_NetworkObject_Lifecycle/Docs/README.tr.md): spawn, `OnNetworkSpawn`, "her makinede her oyuncunun kopyası var".
 
 ## Temel fikirler
 | Terim | Tek cümleyle |
@@ -80,4 +81,4 @@ Host ve client bağlıyken **host penceresinde** dene:
 - Prefab'ı `DefaultNetworkPrefabs` listesine eklemeyi unutmak (NGO genelde otomatik ekler, emin olmak için kontrol et).
 
 ## Önceki / Sonraki
-[← 1.3 – NetworkObject ve Yaşam Döngüsü](../1_3_NetworkObject_Lifecycle/README.tr.md) · Sonraki: 1.5 – NetworkVariable
+[← 1.3 – NetworkObject ve Yaşam Döngüsü](../../1_3_NetworkObject_Lifecycle/Docs/README.tr.md) · Sonraki: 1.5 – NetworkVariable

@@ -2,12 +2,13 @@
 
 > **Modül 1 – NGO Temelleri** · Sahne: `Scenes/1_5_NetworkVariable.unity` · Scriptler: `Scripts/NetVarPlayer.cs`, `Scripts/NetVarLessonPanel.cs` · Prefab: `Prefabs/NetVarPlayer.prefab`
 > 🇬🇧 English: [README.md](README.md)
+> 📝 Öğrenci notları: [StudentNotes.tr.md](StudentNotes.tr.md)
 
 ## Bu dersin amacı
 1.4'te pozisyonu NetworkTransform hazır olarak senkronize ediyordu. Peki **skor, can, renk** gibi kendi verilerini nasıl senkronize edersin? Cevap: **NetworkVariable**. Bu derste bir değişkeni ağa açmayı, **kimin yazabileceğini** belirlemeyi ve değer değişince haber almayı öğreneceksin.
 
 ## Başlamadan önce
-- [1.4 – Sahiplik Bayrakları ve Oyuncu Hareketi](../1_4_Ownership_PlayerMovement/README.tr.md): `IsOwner`, authority (yetki) fikri.
+- [1.4 – Sahiplik Bayrakları ve Oyuncu Hareketi](../../1_4_Ownership_PlayerMovement/Docs/README.tr.md): `IsOwner`, authority (yetki) fikri.
 
 ## Temel fikirler
 | Terim | Tek cümleyle |
@@ -93,4 +94,4 @@ Sağ üstteki panelde **[K]** var. Bu ayar sadece o pencerede geçerli ve **bağ
 - `string` ya da `List` gibi referans tipleri doğrudan kullanmak. Bunlar için `FixedString64Bytes` ve `NetworkList` var (ileriki derslerde).
 
 ## Önceki / Sonraki
-[← 1.4 – Sahiplik Bayrakları ve Oyuncu Hareketi](../1_4_Ownership_PlayerMovement/README.tr.md) · Sonraki: [1.6 – RPC →](../1_6_RPC/README.tr.md)
+[← 1.4 – Sahiplik Bayrakları ve Oyuncu Hareketi](../../1_4_Ownership_PlayerMovement/Docs/README.tr.md) · Sonraki: [1.6 – RPC →](../../1_6_RPC/Docs/README.tr.md)

@@ -2,12 +2,13 @@
 
 > **Modül 1 – NGO Temelleri** · Sahne: `Scenes/1_6_RPC.unity` · Scriptler: `Scripts/RpcPlayer.cs`, `Scripts/RpcLessonPanel.cs` · Prefab: `Prefabs/RpcPlayer.prefab`
 > 🇬🇧 English: [README.md](README.md)
+> 📝 Öğrenci notları: [StudentNotes.tr.md](StudentNotes.tr.md)
 
 ## Bu dersin amacı
 1.5'te client, sunucunun değişkenine (`colorIndex`) yazamadı: "Yazma izni yok". Doğru yol, sunucudan **istemek**. Bu derste **RPC** ile başka bir makinede metot çalıştırmayı, sunucunun isteği **kontrol etmesini** ve RPC ile NetworkVariable arasındaki farkı öğreneceksin.
 
 ## Başlamadan önce
-- [1.5 – NetworkVariable](../1_5_NetworkVariable/README.tr.md): yazma izinleri, `OnValueChanged`, sonradan bağlanma.
+- [1.5 – NetworkVariable](../../1_5_NetworkVariable/Docs/README.tr.md): yazma izinleri, `OnValueChanged`, sonradan bağlanma.
 
 ## Temel fikirler
 | Terim                        | Tek cümleyle                                                                                                  |
@@ -85,4 +86,4 @@ Ders: **Client'a asla güvenme.** Sunucuya gelen her isteği sunucuda kontrol et
 - RPC parametresi olarak referans tipleri (`GameObject`, `string`…) göndermek. Değer tipleri gönder. Nesne için `NetworkObjectReference` var (ileride).
 
 ## Önceki / Sonraki
-[← 1.5 – NetworkVariable](../1_5_NetworkVariable/README.tr.md) · Sonraki: [1.7 – Spawn ve Despawn →](../1_7_Spawn_Despawn/README.tr.md)
+[← 1.5 – NetworkVariable](../../1_5_NetworkVariable/Docs/README.tr.md) · Sonraki: [1.7 – Spawn ve Despawn →](../../1_7_Spawn_Despawn/Docs/README.tr.md)
