@@ -81,4 +81,4 @@ Lesson: **creating things on the network is the server's job.** The client only 
 - Spawning/despawning very often: each one is a network message. For many things like bullets, **object pooling** comes later.
 
 ## Previous / Next
-[← 1.6 – RPC](../1_6_RPC/README.md) · Next: Module 1 recap / Module 2
+[← 1.6 – RPC](../1_6_RPC/README.md) · Next: [1.8 – Changing Ownership →](../1_8_Ownership_Change/README.md)

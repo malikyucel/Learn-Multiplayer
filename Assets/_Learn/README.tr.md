@@ -1,0 +1,48 @@
+# Multiplayer Öğrenme Yolu (Netcode for GameObjects)
+
+> 🇬🇧 English: [README.md](README.md)
+
+Unity 6 + Netcode for GameObjects (NGO) 2.14 ile adım adım multiplayer. Her dersin kendi sahnesi, scriptleri ve README'si var. README'lerde: amaç, temel fikirler, nasıl çalıştırılır, deneyler, **Kır** adımı ve tuzaklar.
+
+**Nasıl çalışılır:** Dersi sırayla aç → sahneyi aç → Play → editörde **Host**, Multiplayer Play Mode'daki virtual player'da **Client** → README'deki deneyleri ve Kır adımını yap.
+
+## Durum
+✅ bitti · ⏳ sıradaki · 📋 plan (değişebilir)
+
+### Modül 1 – NGO Temelleri
+| # | Ders | Durum |
+|---|---|---|
+| 1.1 | [NetworkManager ve Başlatma Modları](Module01_NGOBasics/1_1_NetworkManager_StartModes/README.tr.md) | ✅ |
+| 1.3 | [NetworkObject ve Yaşam Döngüsü](Module01_NGOBasics/1_3_NetworkObject_Lifecycle/README.tr.md) | ✅ |
+| 1.4 | [Sahiplik Bayrakları ve Oyuncu Hareketi](Module01_NGOBasics/1_4_Ownership_PlayerMovement/README.tr.md) | ✅ |
+| 1.5 | [NetworkVariable](Module01_NGOBasics/1_5_NetworkVariable/README.tr.md) | ✅ |
+| 1.6 | [RPC](Module01_NGOBasics/1_6_RPC/README.tr.md) | ✅ |
+| 1.7 | [Spawn ve Despawn](Module01_NGOBasics/1_7_Spawn_Despawn/README.tr.md) | ✅ |
+| 1.8 | [Sahiplik Değiştirme (eşya alıp bırakmak)](Module01_NGOBasics/1_8_Ownership_Change/README.tr.md) | ✅ |
+
+(1.2 numarası atlandı, eksik bir ders yok.)
+
+### Modül 2 – Bağlantı ve Oturum
+| # | Ders | Durum |
+|---|---|---|
+| 2.1 | Connection Approval: oyuncuyu kabul/ret, doğma noktası seçmek | ⏳ |
+| 2.2 | Bağlantı kopması: disconnect sebebi, zaman aşımı, yeniden bağlanma | 📋 |
+| 2.3 | Ağ üzerinden sahne yönetimi (NetworkSceneManager) | 📋 |
+| 2.4 | Oyuncu adı: `FixedString` ve `INetworkSerializable` ile kendi veri tiplerin | 📋 |
+| 2.5 | NetworkList: skor tablosu | 📋 |
+
+### Modül 3 – Oynanış
+| # | Ders | Durum |
+|---|---|---|
+| 3.1 | Sunucu yetkili hareket (input'u RPC ile göndermek) | 📋 |
+| 3.2 | Gecikme ve tahmin (client prediction / anticipation) | 📋 |
+| 3.3 | NetworkAnimator | 📋 |
+| 3.4 | Fizik: NetworkRigidbody | 📋 |
+| 3.5 | Object pooling (çok sayıda mermi) | 📋 |
+
+### Modül 4 – İnternet Üzerinden Oynamak (Unity Gaming Services)
+| # | Ders | Durum |
+|---|---|---|
+| 4.1 | Relay: port açmadan internetten bağlanmak | 📋 |
+| 4.2 | Lobby / Sessions: oda kurmak ve katılmak | 📋 |
+| 4.3 | Dedicated server build | 📋 |

@@ -81,4 +81,4 @@ Ders: **Ağda bir şey yaratmak sunucunun işi.** Client sadece ister.
 - Çok sık spawn/despawn: her biri ağ mesajı. Mermi gibi çok sayıdaki şey için ileride **object pooling** kullanılır.
 
 ## Önceki / Sonraki
-[← 1.6 – RPC](../1_6_RPC/README.tr.md) · Sonraki: Modül 1 özeti / Modül 2
+[← 1.6 – RPC](../1_6_RPC/README.tr.md) · Sonraki: [1.8 – Sahiplik Değiştirme →](../1_8_Ownership_Change/README.tr.md)
