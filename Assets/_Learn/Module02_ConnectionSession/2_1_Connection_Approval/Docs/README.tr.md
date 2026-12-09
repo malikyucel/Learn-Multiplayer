@@ -98,4 +98,4 @@ Host'u başlattığında listenin ilk satırı `host (kendisi)`. Callback host i
 - Oyuncu script'inde `OnNetworkSpawn`'da pozisyon yazmak, sunucunun seçtiği doğma noktasını ezer.
 
 ## Önceki / Sonraki
-[← 1.8 – Sahiplik Değiştirme](../../../Module01_NGOBasics/1_8_Ownership_Change/Docs/README.tr.md) · Sonraki: 2.2 – Bağlantı kopması · [Tüm dersler](../../../README.tr.md)
+[← 1.8 – Sahiplik Değiştirme](../../../Module01_NGOBasics/1_8_Ownership_Change/Docs/README.tr.md) · Sonraki: [2.2 – Bağlantı kopması →](../../2_2_Disconnect_Reconnect/Docs/README.tr.md) · [Tüm dersler](../../../README.tr.md)

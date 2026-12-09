@@ -32,6 +32,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Learn/Module02_ConnectionSession/2_1_Connection_Approval/Scenes/2_1_Connection_Approval.unity
     guid: 933ea3747054b7f4f9ea28305e8fc00e
+  - enabled: 1
+    path: Assets/_Learn/Module02_ConnectionSession/2_2_Disconnect_Reconnect/Scenes/2_2_Disconnect_Reconnect.unity
+    guid: 4c958bc0dfb8f34439b413c1f31850b4
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

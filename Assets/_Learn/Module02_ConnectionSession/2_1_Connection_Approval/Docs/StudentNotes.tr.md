@@ -179,7 +179,7 @@ int index = nm.ConnectedClientsIds.Count % spawnPoints.Length;
 Tekrar girdiğinde içeride sadece host var (sayı 1), yani **1 numaralı nokta (turuncu disk)**. Ama küpün **yeşil** olur, çünkü renk hâlâ id'den geliyor (`Palette[OwnerClientId]`, 2 = yeşil). Yeşil küp turuncu diskin üstünde = her şey doğru.
 
 ### Yine de yeşil diske (2. nokta) düşersen
-O zaman sunucu senin çıktığını **henüz fark etmemiş** demektir: sayı hâlâ 2. Bu, client'ta **Shutdown**'a basmadan virtual player'ı kapatınca/Play'i durdurunca olur. Client "ben gidiyorum" diyemez. Sunucu ancak bir süre sesini duymayınca anlar (UnityTransport'ta **Disconnect Timeout**, bu sahnede 30000 ms = 30 sn). O 30 sn içinde tekrar girersen sunucu iki client sayar.
+O zaman sunucu senin çıktığını **henüz fark etmemiş** demektir: sayı hâlâ 2. Shutdown'a basınca ya da Play'i durdurunca client sunucuya "gidiyorum" der (NGO kapanırken bunu kendisi yapar), sunucu hemen anlar. Ama client **çökerse** ya da **interneti giderse** "gidiyorum" diyemez. Sunucu ancak bir süre hiç ses duymayınca anlar (UnityTransport'ta **Disconnect Timeout**, varsayılan 30 sn). O sürede tekrar girersen sunucu iki client sayar. Ayrıntısı [2.2 – Bağlantı Kopması](../../2_2_Disconnect_Reconnect/Docs/README.tr.md) dersinde.
 
 ### Ders
 - Bir şeyi **id'ye** bağlama (pozisyon, takım, sıra). id bir numaratördür, "kaçıncı oyuncu" değildir.

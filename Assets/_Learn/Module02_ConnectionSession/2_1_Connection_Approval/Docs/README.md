@@ -98,4 +98,4 @@ There are two break steps. Press the keys **in the host window**; the panel line
 - Setting a position in the player's `OnNetworkSpawn` overwrites the spawn point the server picked.
 
 ## Previous / Next
-[← 1.8 – Changing Ownership](../../../Module01_NGOBasics/1_8_Ownership_Change/Docs/README.md) · Next: 2.2 – Disconnects · [All lessons](../../../README.md)
+[← 1.8 – Changing Ownership](../../../Module01_NGOBasics/1_8_Ownership_Change/Docs/README.md) · Next: [2.2 – Disconnects →](../../2_2_Disconnect_Reconnect/Docs/README.md) · [All lessons](../../../README.md)
