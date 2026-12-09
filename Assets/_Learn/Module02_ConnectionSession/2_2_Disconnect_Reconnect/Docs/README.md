@@ -2,6 +2,7 @@
 
 > **Module 2 – Connection & Session** · Scene: `Scenes/2_2_Disconnect_Reconnect.unity` · Scripts: `Scripts/DisconnectLab.cs`, `Scripts/DisconnectPlayer.cs` · Prefab: `Prefabs/DisconnectPlayer.prefab`
 > 🇹🇷 Türkçesi: [README.tr.md](README.tr.md)
+> 📝 Student notes (Turkish): [StudentNotes.tr.md](StudentNotes.tr.md)
 
 ## Goal of this lesson
 Players don't always leave cleanly. Sometimes they leave on their own, sometimes the server kicks them, sometimes the connection just drops (the host closed, the internet went away). In this lesson you learn three things:
@@ -18,7 +19,7 @@ Players don't always leave cleanly. Sometimes they leave on their own, sometimes
 |---|---|
 | **OnConnectionEvent** | One event for every connect/disconnect. The newer replacement for `OnClientConnectedCallback` and `OnClientDisconnectCallback`. |
 | **ConnectionEvent.ClientConnected / ClientDisconnected** | The event type. `data.ClientId` tells who connected/disconnected. |
-| **DisconnectReason** | Why did it end? The server's reason if it wrote one, otherwise NGO's own message (starts with `[Disconnect Event]`). **Read it right away inside the callback**; it may be cleared afterwards. |
+| **DisconnectReason** | Why did it end? The server's reason if one was sent (`DisconnectClient(id, reason)`, or NGO's own `Disconnected due to host shutting down.` when the host closes), otherwise NGO's technical message (`[Disconnect Event]...`). **Read it right away inside the callback**; it may be cleared afterwards. |
 | **DisconnectClient(id, reason)** | The server kicks someone. The reason is sent to the client. |
 | **Transport DisconnectEvent** | What happened at the transport (UnityTransport) level? See the table below. |
 | **Persistent key** | The client id changes on every join. To recognise a player you need something that doesn't change. Here: a 4-letter key sent via `ConnectionData`. |
@@ -36,10 +37,12 @@ All of these settings are on the **UnityTransport** component of the NetworkMana
 ### The client's decision: should I retry?
 ```
 My connection ended
- ├─ Did I leave myself?          → DON'T retry  (I left on purpose)
- ├─ Did the server give a reason? → DON'T retry  (kicked / banned / rejected)
- └─ No reason, it just dropped   → WAIT → RETRY (at most 5 times)
+ ├─ Did I leave myself?                 → DON'T retry  (I left on purpose)
+ ├─ Did the server send me away ON PURPOSE? → DON'T retry  (reason "Host seni attı." / "Yasaklandın." / "Yasaklısın.")
+ └─ No (host closed, couldn't reach it)  → WAIT → RETRY (at most 5 times)
 ```
+We answer "on purpose?" by looking at the reason. Server and client run the same script, so both know these three reason texts (`KickReason`, `BanReason`, `BannedReason`). Real games send a reason **code** instead of text.
+
 Why not always retry? If a kicked player comes straight back, kicking is useless. A banned player retrying forever just keeps the server busy.
 
 ## How to run
@@ -54,7 +57,7 @@ Press **Shutdown** on the client.
 
 ### Experiment 2: Get kicked
 Connect the client again. In the host panel press **At** next to the client.
-- Client panel: `sebep: Host seni attı.` (the host kicked you) and `Sunucu sebep söyledi → tekrar DENEMİYORUM.` (the server gave a reason → not retrying)
+- Client panel: `sebep: Host seni attı.` (the host kicked you) and `Bilerek gönderildim ('Host seni attı.') → tekrar DENEMİYORUM.` (sent away on purpose → not retrying)
 - The client's cube disappears on the host.
 
 ### Experiment 3: Welcome back
@@ -66,7 +69,7 @@ Lesson: recognise players **by a persistent key, not by id**. In a real game tha
 
 ### Experiment 4: A real drop and automatic reconnect
 While the client is connected, press **Shutdown on the host**. Watch the client panel:
-1. `Bağlantım koptu | olay: ClosedByRemote | sebep: [Disconnect Event]...` (the server gave no reason)
+1. `Bağlantım koptu | olay: ClosedByRemote | sebep: Disconnected due to host shutting down.` (NGO sends this to clients when the host closes. Not a kick on purpose, so we retry.)
 2. `Yeniden deneme 1/5: 2.0 sn sonra` countdown (retry 1/5 in 2.0 s)
 3. `Deneme 1/5: StartClient() → True`, then within ~5 s it can't reach the host: `olay: MaxConnectionAttempts`
 4. `Deneme 2/5...`
@@ -83,15 +86,23 @@ Press **Yasakla** (ban) in the host panel. Press **Client** on the client.
 Difference: **Kick** = "leave for now", they can come right back. **Ban** = the doorkeeper (approval) never lets this key in again.
 
 ## Break it
-**In the client window**, press **[R]**: `beklemeden yeniden bağlan: AÇIK` (reconnect without waiting: ON). Then press **Shutdown on the host**.
+**What are we trying?** The correct code (`Reconnect`) first **waits for NGO to close** the old connection, then reconnects. In this break step we remove that wait: the moment the disconnect news arrives, we call `StartClient()`. Like hanging up and redialing before the line is free: you get a busy tone.
 
-- Client panel: `KIR: beklemeden StartClient() → False  (IsListening=True)`
-- NGO warning in the client Console: `Can't start while listening`
-- Even if you restart the host, the client **never comes back**.
+**Steps** (both windows in Play, client connected):
+1. Click the **client window**, press **[R]**. The panel should say `beklemeden yeniden bağlan: AÇIK` (reconnect without waiting: ON).
+2. In the **host window**, press **Shutdown** on the ConnectionPanel.
+3. Watch the client panel:
+   - `Bağlantım koptu | ... | sebep: Disconnected due to host shutting down.`
+   - `KIR: beklemeden StartClient() → False  (IsListening=True)`
+   - `StartClient() reddedildi! Console'daki uyarıya bak.` (StartClient was refused)
+4. NGO's warning in the client Console: `Can't start while listening`.
+5. Press **Host** on the host again. The client **does not come back**: it spent its only try on the busy tone and never tried again. With [R] off (Experiment 4) it did come back.
 
-Why? When `ClientDisconnected` arrives, NGO **hasn't closed** the old connection yet. It calls our callback first and shuts down **afterwards**. At that moment `IsListening` is still `true`, so it refuses a new start. The right way is what the `Reconnect` coroutine does: wait until `IsListening` and `ShutdownInProgress` are false.
+**Why was it refused?** When `ClientDisconnected` arrives, NGO **hasn't closed** the old connection yet. It calls our callback first and shuts down **afterwards**. At that moment `IsListening` is still `true`, so NGO says "I already have a connection open" and refuses. The right way is what `Reconnect` does: wait until `IsListening` and `ShutdownInProgress` are false.
 
-When you're done, turn **[R]** off and press **Client** manually.
+When you're done, press **[R]** again (off) and press **Client** manually.
+
+> **Note:** `Role: Client` on the ConnectionPanel **does not mean you're connected**. If there's a counter like `Connecting... 3.0s` under it, you're still knocking on the door. You know you're in when the 2.2 panel says `Bağlandım. Yeni id'm: ...` (connected, my new id).
 
 ## Code tour
 **`DisconnectLab.cs`** (on the NetworkManager object, a plain MonoBehaviour)
@@ -100,7 +111,7 @@ When you're done, turn **[R]** off and press **Client** manually.
 - `OnConnectionEvent` (everyone): `ClientConnected` / `ClientDisconnected`. On a disconnect it reads `DisconnectReason` and the transport event **right away**. On a client it calls `DecideReconnect`.
 - `DecideReconnect` (client): the decision tree above. Left myself / server gave a reason → stop. Otherwise `Reconnect`.
 - `Reconnect` (client, coroutine): waits for NGO to shut down, waits `retryDelay`, `StartClient()`. If it fails, another `ClientDisconnected` arrives and the loop continues.
-- `ServerGaveReason`: if the reason doesn't start with `[Disconnect Event]`, the server wrote it.
+- `KickedOnPurpose`: is the reason one of the three texts the server sends on purpose? (`KickReason`, `BanReason`, `BannedReason`)
 - `Kick` / `Ban` (server): `DisconnectClient(id, reason)`. Ban also adds the key to the `banned` set.
 
 **`DisconnectPlayer.cs`**: color + WASD + an `id N` label above its head.
@@ -111,6 +122,7 @@ When you're done, turn **[R]** off and press **Client** manually.
 - Reading `DisconnectReason` after the callback: it may be empty or something else. Copy it into a variable inside the callback.
 - Calling `StartClient()` right inside the disconnect callback (Break it).
 - Blindly retrying on every disconnect: kicked/banned players keep coming back.
+- Assuming "the server wrote a reason, so I was kicked on purpose": NGO writes a reason when the host closes too (`Disconnected due to host shutting down.`). Recognise your own reasons (or reason codes) to tell a real kick apart.
 - Retrying forever: set a limit (`maxRetries`) and wait between attempts.
 - Recognising players by client id: it changes on reconnect. Use a persistent key.
 - A player who crashed or lost the internet isn't noticed right away: the server waits **Disconnect Timeout** (30 s by default). Meanwhile the player stands "frozen" in the scene.

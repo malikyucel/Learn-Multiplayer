@@ -18,13 +18,20 @@ namespace Learn.Module02
     //
     // CLIENT (virtual player):
     //   - Bağlantı kendiliğinden koparsa (host kapandı, internet gitti) birkaç kez TEKRAR DENER.
-    //   - Sunucu bir sebep söyleyerek attıysa ya da kendin çıktıysan tekrar DENEMEZ.
+    //   - Sunucu BİLEREK attıysa (At / Yasakla) ya da kendin çıktıysan tekrar DENEMEZ.
+    //     (Host kapanınca da NGO bir sebep yollar: "Disconnected due to host shutting down." Bu bilerek atılmak değil, deneriz.)
     //   - [R] KIR: kopar kopmaz, beklemeden StartClient() çağır.
     public class DisconnectLab : MonoBehaviour
     {
         [SerializeField] Transform[] spawnPoints;
         [SerializeField] int maxRetries = 5;     // client en fazla kaç kez yeniden denesin
         [SerializeField] float retryDelay = 2f;  // her denemeden önce kaç saniye beklesin
+
+        // Sunucunun BİLEREK attığı sebepler. Aynı script hem sunucuda hem client'ta çalıştığı için
+        // iki taraf da bu listeyi bilir. Client bu sebeplerden biriyle gönderildiyse geri dönmez.
+        const string KickReason = "Host seni attı.";
+        const string BanReason = "Yasaklandın.";
+        const string BannedReason = "Yasaklısın.";
 
         NetworkManager nm;
 
@@ -83,7 +90,7 @@ namespace Learn.Module02
             if (clientId != NetworkManager.ServerClientId && banned.Contains(key))
             {
                 response.Approved = false;
-                response.Reason = "Yasaklısın.";
+                response.Reason = BannedReason;
                 Record($"client {clientId} (anahtar {key}): RED, yasaklı");
                 return;
             }
@@ -159,16 +166,16 @@ namespace Learn.Module02
                 return;
             }
 
-            // 2) Sunucu bir sebep söyledi (atıldım, yasaklandım, reddedildim): bilerek gönderildim.
+            // 2) Sunucu beni BİLEREK gönderdi (atıldım / yasaklandım): geri dönmemeliyim.
             //    Tekrar denersem aynı cevabı alırım ya da sunucuyu rahatsız ederim.
-            if (ServerGaveReason(reason))
+            if (KickedOnPurpose(reason))
             {
-                Record($"Sunucu sebep söyledi ('{reason}') → tekrar DENEMİYORUM.");
+                Record($"Bilerek gönderildim ('{reason}') → tekrar DENEMİYORUM.");
                 ResetRetry();
                 return;
             }
 
-            // 3) Sebep yok: bağlantı kendiliğinden koptu (host kapandı, internet gitti, ulaşılamadı).
+            // 3) Bilerek gönderilmedim: host kapandı, internet gitti, sunucuya ulaşılamadı...
             if (breakInstantRetry)
             {
                 // KIR: NGO hâlâ kapanma aşamasında. Şu an IsListening = true, yeni başlatmayı reddeder.
@@ -222,18 +229,16 @@ namespace Learn.Module02
             reconnecting = false;
         }
 
-        // NGO kendi ürettiği kopma mesajlarını "[Disconnect Event]" ile başlatır (NGO 2.14 kaynağı:
-        // NetworkConnectionManager.GenerateDisconnectInformation). Sunucunun DisconnectClient(id, sebep)
-        // ya da approval'daki response.Reason ile gönderdiği sebep ise olduğu gibi gelir.
-        static bool ServerGaveReason(string reason) =>
-            !string.IsNullOrEmpty(reason) && !reason.StartsWith("[Disconnect Event]");
+        // Sebep, sunucunun bilerek gönderdiği sebeplerden biri mi?
+        static bool KickedOnPurpose(string reason) =>
+            reason == KickReason || reason == BanReason || reason == BannedReason;
 
         // ======================= SUNUCU: at / yasakla =======================
 
         void Kick(ulong clientId)
         {
             // Sebep client'a gider ve orada NetworkManager.DisconnectReason olur.
-            nm.DisconnectClient(clientId, "Host seni attı.");
+            nm.DisconnectClient(clientId, KickReason);
             Record($"client {clientId} ATILDI");
         }
 
@@ -241,7 +246,7 @@ namespace Learn.Module02
         {
             if (keyOfClient.TryGetValue(clientId, out string key))
                 banned.Add(key);
-            nm.DisconnectClient(clientId, "Yasaklandın.");
+            nm.DisconnectClient(clientId, BanReason);
             Record($"client {clientId} YASAKLANDI (anahtar {key})");
         }
 

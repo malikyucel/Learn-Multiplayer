@@ -2,6 +2,7 @@
 
 > **Modül 2 – Bağlantı ve Oturum** · Sahne: `Scenes/2_2_Disconnect_Reconnect.unity` · Scriptler: `Scripts/DisconnectLab.cs`, `Scripts/DisconnectPlayer.cs` · Prefab: `Prefabs/DisconnectPlayer.prefab`
 > 🇬🇧 English: [README.md](README.md)
+> 📝 Öğrenci notları: [StudentNotes.tr.md](StudentNotes.tr.md)
 
 ## Bu dersin amacı
 Oyuncular oyundan hep düzgünce çıkmaz. Bazen kendisi çıkar, bazen sunucu onu atar, bazen de bağlantı kendiliğinden kopar (host kapandı, internet gitti). Bu derste üç şey öğreneceksin:
@@ -18,7 +19,7 @@ Oyuncular oyundan hep düzgünce çıkmaz. Bazen kendisi çıkar, bazen sunucu o
 |---|---|
 | **OnConnectionEvent** | Bağlanma/kopma olaylarının hepsini tek yerden veren olay. `OnClientConnectedCallback` ve `OnClientDisconnectCallback`'in yenisi. |
 | **ConnectionEvent.ClientConnected / ClientDisconnected** | Olayın türü. `data.ClientId` kimin bağlandığını/koptuğunu söyler. |
-| **DisconnectReason** | Neden koptu? Sunucu bir sebep yazdıysa o, yoksa NGO'nun kendi mesajı (`[Disconnect Event]...` ile başlar). **Callback içinde hemen oku**, sonra silinebilir. |
+| **DisconnectReason** | Neden koptu? Sunucu bir sebep yazdıysa o (`DisconnectClient(id, sebep)`, host kapanınca NGO'nun kendi yazdığı `Disconnected due to host shutting down.`), yoksa NGO'nun teknik mesajı (`[Disconnect Event]...`). **Callback içinde hemen oku**, sonra silinebilir. |
 | **DisconnectClient(id, sebep)** | Sunucu birini atar. Sebep client'a gider. |
 | **Transport DisconnectEvent** | Taşıyıcı (UnityTransport) katmanında ne oldu? Aşağıdaki tablo. |
 | **Kalıcı anahtar** | Client id her girişte değişir. Oyuncuyu tanımak için değişmeyen bir şey lazım. Bu derste `ConnectionData` ile gönderilen 4 harflik anahtar. |
@@ -36,10 +37,12 @@ Bu ayarların hepsi NetworkManager objesindeki **UnityTransport** bileşeninde.
 ### Client'ın kararı: tekrar denemeli miyim?
 ```
 Bağlantım koptu
- ├─ Kendim mi çıktım?            → DENEME  (bilerek çıktım)
- ├─ Sunucu sebep söyledi mi?     → DENEME  (atıldım / yasaklandım / reddedildim)
- └─ Sebep yok, kendiliğinden     → BEKLE → TEKRAR DENE (en fazla 5 kez)
+ ├─ Kendim mi çıktım?                  → DENEME  (bilerek çıktım)
+ ├─ Sunucu beni BİLEREK mi gönderdi?   → DENEME  (sebep "Host seni attı." / "Yasaklandın." / "Yasaklısın.")
+ └─ Hayır (host kapandı, ulaşamadım)   → BEKLE → TEKRAR DENE (en fazla 5 kez)
 ```
+"Bilerek mi?" sorusunu sebebe bakarak cevaplıyoruz. Sunucu ve client aynı script'i çalıştırdığı için bu üç sebep metnini ikisi de biliyor (`KickReason`, `BanReason`, `BannedReason`). Gerçek oyunlarda metin yerine bir sebep **kodu** gönderilir.
+
 Neden her zaman denemiyoruz? Atılan biri hemen geri gelirse "atmak" bir işe yaramaz. Yasaklı biri durmadan denerse sunucuyu boşuna meşgul eder.
 
 ## Nasıl çalıştırılır
@@ -54,7 +57,7 @@ Client'ta **Shutdown**'a bas.
 
 ### Deney 2: Atılmak
 Client'a tekrar bağlan. Host panelinde client'ın yanındaki **At**'a bas.
-- Client paneli: `sebep: Host seni attı.` ve `Sunucu sebep söyledi → tekrar DENEMİYORUM.`
+- Client paneli: `sebep: Host seni attı.` ve `Bilerek gönderildim ('Host seni attı.') → tekrar DENEMİYORUM.`
 - Client'ın küpü host'ta yok olur.
 
 ### Deney 3: Tekrar hoş geldin
@@ -66,7 +69,7 @@ Ders: oyuncuyu **id ile değil, kalıcı bir anahtarla** tanı. Gerçek oyunda b
 
 ### Deney 4: Kendiliğinden kopma ve otomatik yeniden bağlanma
 Client bağlıyken **host'ta Shutdown**'a bas. Client paneline bak:
-1. `Bağlantım koptu | olay: ClosedByRemote | sebep: [Disconnect Event]...` (sunucu sebep söylemedi)
+1. `Bağlantım koptu | olay: ClosedByRemote | sebep: Disconnected due to host shutting down.` (NGO kapanırken client'lara bunu kendisi yollar. Bilerek atılmak değil, o yüzden deniyoruz.)
 2. `Yeniden deneme 1/5: 2.0 sn sonra` geri sayım
 3. `Deneme 1/5: StartClient() → True`, sonra ~5 sn içinde host'a ulaşamaz: `olay: MaxConnectionAttempts`
 4. `Deneme 2/5...`
@@ -83,15 +86,23 @@ Host panelinde **Yasakla**'ya bas. Client'ta elle **Client**'a bas.
 Fark: **At** = "şimdilik çık", hemen geri gelebilir. **Yasakla** = kapıdaki görevli (approval) bu anahtarı bir daha içeri almaz.
 
 ## Kır
-**Client penceresinde** **[R]**'ye bas: `beklemeden yeniden bağlan: AÇIK`. Sonra **host'ta Shutdown**'a bas.
+**Ne deniyoruz?** Doğru kod (`Reconnect`) kopmadan sonra önce NGO'nun eski bağlantıyı **kapatmasını bekliyor**, sonra yeniden bağlanıyor. Kır'da bu beklemeyi siliyoruz: kopma haberi gelir gelmez, aynı anda `StartClient()` çağırıyoruz. Telefonu kapatıp hat boşalmadan hemen tekrar aramak gibi: "meşgul" sesi gelir.
 
-- Client paneli: `KIR: beklemeden StartClient() → False  (IsListening=True)`
-- Client Console'unda NGO uyarısı: `Can't start while listening`
-- Host'u tekrar açsan bile client **hiç geri gelmez**.
+**Adımlar** (iki pencere de Play'de, client bağlı):
+1. **Client penceresine** tıkla, **[R]**'ye bas. Panelde `beklemeden yeniden bağlan: AÇIK` yazmalı.
+2. **Host penceresinde** ConnectionPanel'deki **Shutdown**'a bas.
+3. Client paneline bak:
+   - `Bağlantım koptu | ... | sebep: Disconnected due to host shutting down.`
+   - `KIR: beklemeden StartClient() → False  (IsListening=True)`
+   - `StartClient() reddedildi! Console'daki uyarıya bak.`
+4. Client'ın Console'unda NGO'nun uyarısı: `Can't start while listening`.
+5. Host'ta tekrar **Host**'a bas. Client **geri gelmez**: tek denemesini "meşgul" sesine harcadı ve bir daha denemedi. [R] kapalıyken (Deney 4) ise geri geliyordu.
 
-Neden? `ClientDisconnected` olayı geldiğinde NGO eski bağlantıyı **henüz kapatmamıştır**. Önce bizim callback'imizi çağırır, kapanmayı **sonra** yapar. O anda `IsListening` hâlâ `true`, yeni bir başlatmayı reddeder. Doğru yol, `Reconnect` coroutine'inde olduğu gibi `IsListening` ve `ShutdownInProgress` false olana kadar beklemek.
+**Neden reddedildi?** `ClientDisconnected` olayı geldiğinde NGO eski bağlantıyı **henüz kapatmamıştır**. Önce bizim callback'imizi çağırır, kapanmayı **sonra** yapar. O anda `IsListening` hâlâ `true`, NGO "zaten bir bağlantım açık" deyip yeni başlatmayı reddeder. Doğru yol, `Reconnect`'te olduğu gibi `IsListening` ve `ShutdownInProgress` false olana kadar beklemek.
 
-Bitirince **[R]**'yi kapat, client'ta elle **Client**'a bas.
+Bitirince **[R]**'ye tekrar bas (kapalı), client'ta elle **Client**'a bas.
+
+> **Dikkat:** ConnectionPanel'de `Role: Client` yazması **bağlandın demek değildir**. Altında `Connecting... 3.0s` gibi bir sayaç varsa hâlâ kapıyı çalıyorsun. Bağlandığını 2.2 panelindeki `Bağlandım. Yeni id'm: ...` satırından anla.
 
 ## Kod turu
 **`DisconnectLab.cs`** (NetworkManager objesinde, düz MonoBehaviour)
@@ -100,7 +111,7 @@ Bitirince **[R]**'yi kapat, client'ta elle **Client**'a bas.
 - `OnConnectionEvent` (herkes): `ClientConnected` / `ClientDisconnected`. Kopmada `DisconnectReason` ve transport olayını **hemen** okur. Client'taysa `DecideReconnect`'i çağırır.
 - `DecideReconnect` (client): yukarıdaki karar ağacı. Kendim çıktım / sunucu sebep söyledi → dur. Yoksa `Reconnect`.
 - `Reconnect` (client, coroutine): NGO'nun kapanmasını bekler, `retryDelay` kadar bekler, `StartClient()`. Başarısızsa yine `ClientDisconnected` gelir ve döngü devam eder.
-- `ServerGaveReason`: sebep `[Disconnect Event]` ile başlamıyorsa onu sunucu yazmıştır.
+- `KickedOnPurpose`: sebep, sunucunun bilerek gönderdiği üç metinden biri mi? (`KickReason`, `BanReason`, `BannedReason`)
 - `Kick` / `Ban` (sunucu): `DisconnectClient(id, sebep)`. Ban ayrıca anahtarı `banned` kümesine ekler.
 
 **`DisconnectPlayer.cs`**: renk + WASD + başının üstünde `id N` etiketi.
@@ -111,6 +122,7 @@ Bitirince **[R]**'yi kapat, client'ta elle **Client**'a bas.
 - `DisconnectReason`'ı callback'ten sonra okumak: boş ya da başka bir şey olabilir. Callback içinde bir değişkene kopyala.
 - Kopma callback'i içinde hemen `StartClient()` çağırmak (Kır).
 - Her kopmada körü körüne yeniden denemek: atılan/yasaklanan oyuncu durmadan geri gelir.
+- "Sunucu bir sebep yazdıysa bilerek atılmışımdır" demek: host kapanınca da NGO bir sebep yazar (`Disconnected due to host shutting down.`). Bilerek atılmayı ayırt etmek için kendi sebeplerini (ya da sebep kodlarını) tanı.
 - Sonsuza kadar denemek: bir sınır koy (`maxRetries`) ve denemeler arasında bekle.
 - Oyuncuyu client id ile tanımak: yeniden bağlanınca id değişir. Kalıcı bir anahtar kullan.
 - Çöken ya da interneti giden bir oyuncu hemen fark edilmez: sunucu **Disconnect Timeout** kadar (varsayılan 30 sn) bekler. Bu sürede oyuncu sahnede "donmuş" durur.
