@@ -145,3 +145,42 @@ NGO'yla ilgisi yok, sadece gözlem için.
 **Client 1, şifre "1234":** host değil → Kır [2] kapalı → payload 4 bayt, sorun yok → şifre `"1234"`, doğru → içeride 1 kişi var (host), limit 2, yer var → `Approve`: `Approved = true`, oyuncu yaratılsın, index = 1 % 4 = 1 → `Record("client 1: KABUL (şifre='1234', doğma noktası 1)")`. Metot biter, NGO kâğıdı okur ve küpü 1 numaralı noktada yaratır.
 
 **Client 2, şifre "9999":** host değil → Kır [2] kapalı → payload sorun yok → şifre `"9999"`, yanlış → `Reject("Yanlış şifre.")` → `return`. Aşağıdaki kontrollere hiç inilmez. NGO kâğıdı okur, sebebi client'a gönderir ve bağlantıyı keser.
+
+## "Çıkıp tekrar client olarak girdim, iki kişiyiz ama beni 3. oyuncunun yerine koyuyor. Neden?"
+
+### Sebep: NGO bir id'yi asla tekrar kullanmaz
+| Olay | Client id |
+|---|---|
+| Host başladı | 0 |
+| Client ilk kez girdi | 1 |
+| Client çıktı (Shutdown) | 1 artık boş |
+| Client **tekrar** girdi | **2** (1 değil!) |
+
+Sunucu açık kaldığı sürece sayaç hep artar. Boş kalan 1'i geri vermez. Böylece "1 numara bir şey yaptı" dediğinde eski oyuncuyla yeni oyuncu karışmaz.
+
+### Önceki derslerde neden "3. yere" gidiyordun?
+1.4 – 1.8'deki oyuncu scriptleri pozisyonu **id'den** hesaplıyordu:
+```csharp
+transform.position = new Vector3(OwnerClientId * 2f - 1f, 0.5f, 0f);
+```
+| id | x |
+|---|---|
+| 0 | -1 |
+| 1 | 1 |
+| 2 | **3** ← tekrar girince buraya |
+
+Yani yer "kaç kişi var?" sorusuna göre değil, "kaç numaralısın?" sorusuna göre seçiliyordu. İki kişi olsanız bile numaran 2 olduğu için 3. oyuncunun yerine gittin.
+
+### 2.1'de ne değişti?
+Doğma noktasını artık sunucu, **içerideki kişi sayısına** göre seçiyor:
+```csharp
+int index = nm.ConnectedClientsIds.Count % spawnPoints.Length;
+```
+Tekrar girdiğinde içeride sadece host var (sayı 1), yani **1 numaralı nokta (turuncu disk)**. Ama küpün **yeşil** olur, çünkü renk hâlâ id'den geliyor (`Palette[OwnerClientId]`, 2 = yeşil). Yeşil küp turuncu diskin üstünde = her şey doğru.
+
+### Yine de yeşil diske (2. nokta) düşersen
+O zaman sunucu senin çıktığını **henüz fark etmemiş** demektir: sayı hâlâ 2. Bu, client'ta **Shutdown**'a basmadan virtual player'ı kapatınca/Play'i durdurunca olur. Client "ben gidiyorum" diyemez. Sunucu ancak bir süre sesini duymayınca anlar (UnityTransport'ta **Disconnect Timeout**, bu sahnede 30000 ms = 30 sn). O 30 sn içinde tekrar girersen sunucu iki client sayar.
+
+### Ders
+- Bir şeyi **id'ye** bağlama (pozisyon, takım, sıra). id bir numaratördür, "kaçıncı oyuncu" değildir.
+- Daha da sağlam yol: "kaçıncı?" diye saymak yerine **boş noktayı aramak**. Sayıya göre seçince, ortadaki biri çıkarsa iki kişi aynı noktaya düşebilir.
