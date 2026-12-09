@@ -2,6 +2,7 @@
 
 > **Module 2 – Connection & Session** · Scene: `Scenes/2_1_Connection_Approval.unity` · Scripts: `Scripts/ApprovalGate.cs`, `Scripts/ApprovalPlayer.cs` · Prefab: `Prefabs/ApprovalPlayer.prefab`
 > 🇹🇷 Türkçesi: [README.tr.md](README.tr.md)
+> 📝 Student notes (Turkish): [StudentNotes.tr.md](StudentNotes.tr.md)
 
 ## Goal of this lesson
 So far anyone who pressed **Client** got in, and their player spawned wherever the prefab happened to be. In a real game the server stands at the door: "Is your password right? Is there room? If I let you in, where do you spawn?" In this lesson you put a **doorkeeper** on the server.

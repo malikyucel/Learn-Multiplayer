@@ -2,6 +2,7 @@
 
 > **Modül 2 – Bağlantı ve Oturum** · Sahne: `Scenes/2_1_Connection_Approval.unity` · Scriptler: `Scripts/ApprovalGate.cs`, `Scripts/ApprovalPlayer.cs` · Prefab: `Prefabs/ApprovalPlayer.prefab`
 > 🇬🇧 English: [README.md](README.md)
+> 📝 Öğrenci notları: [StudentNotes.tr.md](StudentNotes.tr.md)
 
 ## Bu dersin amacı
 Şimdiye kadar **Client**'a basan herkes içeri giriyordu ve oyuncusu prefab'ın durduğu yerde doğuyordu. Gerçek oyunda sunucu kapıda durur: "Şifren doğru mu? Yer var mı? İçeri alırsam nerede doğacaksın?" Bu derste sunucuya **kapı görevlisi** koyacaksın.
