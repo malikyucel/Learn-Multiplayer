@@ -75,3 +75,73 @@ Sunucu servise sorup cevabı beklerken `ApprovalCheck` hemen bitmek zorunda. İ�
 - Bu oyuncu **bu maça** atanmış mı? (eşleştirme sistemi bir bilet verir)
 
 Bunların hepsi aynı yerde, `ApprovalCheck`'te yapılır. Giriş servisi ve eşleştirme Modül 4'ün konusu (Relay, Lobby/Sessions).
+
+## "ApprovalGate.cs'deki 4 metodu tam olarak açıklar mısın?"
+
+Dört metot birbirine iş devrediyor:
+```
+NGO ──çağırır──> ApprovalCheck ──karar verir──> Approve  ──┐
+                                            └─> Reject   ──┴─> Record (kaydet)
+```
+`ApprovalCheck` **karar verir**. `Approve` ve `Reject` kararı **cevap kâğıdına yazar**. `Record` kararı **ekrana ve Console'a yazar**.
+
+### 1) `ApprovalCheck(request, response)`: karar veren
+NGO'nun çağırdığı tek metot bu. Parametrelerin tipini NGO belirler, sen değiştiremezsin.
+
+| Satır | Ne demek? |
+|---|---|
+| `ulong clientId = request.ClientNetworkId;` | Kapıdaki kişinin numarasını bir değişkene al. `ulong` = negatif olamayan büyük tam sayı (NGO id'leri hep bu tip). |
+| `if (clientId == NetworkManager.ServerClientId)` | `ServerClientId` = 0. Gelen host'un kendisi mi? Öyleyse direkt `Approve` ve `return`. |
+| `if (breakNoAnswer) { response.Pending = true; ... return; }` | Sadece Kır [2] açıkken. "Sonra cevap vereceğim" deyip hiç vermiyor. |
+| `byte[] payload = request.Payload ?? new byte[0];` | Client'ın gönderdiği ham veri. `??` = "soldaki null ise sağdakini kullan". Boş gelirse çökmesin diye. |
+| `if (payload.Length > MaxPayloadBytes)` | 64 bayttan büyükse reddet. Client'a güvenmiyoruz, kocaman veri göndermesin. |
+| `string password = Encoding.UTF8.GetString(payload);` | Baytları tekrar yazıya çevir. Client'ta tam tersi yapılmıştı: `GetBytes("1234")`. |
+| `if (password != serverPassword)` | Şifre tutmuyorsa `Reject("Yanlış şifre.")`. |
+| `if (nm.ConnectedClientsIds.Count >= maxPlayers)` | Şu an içeride kaç kişi var? Limit doluysa `Reject("Sunucu dolu")`. |
+| `Approve(response, clientId, ...)` | Hiçbir `if` takılmadıysa buraya gelinir: kabul. |
+
+**`return` neden her yerde?** `return` = "metot burada bitti". Şifre yanlışsa `Reject` çağrılır ve `return` ile çıkılır. Yoksa kod aşağı inmeye devam eder ve en alttaki `Approve` da çalışır. Yani aynı client hem reddedilir hem kabul edilir. Bu yazım şekline **erken çıkış** denir: her kontrol "sorun varsa çık" der, en alta sadece temiz olanlar ulaşır.
+
+### 2) `Approve(response, clientId, note)`: kabulü yazan
+| Satır | Ne demek? |
+|---|---|
+| `response.Approved = true;` | "İçeri girebilir." |
+| `response.CreatePlayerObject = !breakForgetPlayer;` | "Oyuncu küpünü yarat." `!` = tersi: Kır [1] kapalıysa `true`, açıksa `false`. |
+| `int index = nm.ConnectedClientsIds.Count % spawnPoints.Length;` | Hangi doğma noktası? `%` = bölümden kalan. Kalan hep 0–3 arasında çıkar, dizinin dışına taşmaz. |
+| `response.Position = spawnPoints[index].position;` | Oyuncu bu noktada doğsun. |
+| `response.Rotation = spawnPoints[index].rotation;` | Bu yöne baksın (noktalar ortaya bakacak şekilde döndürüldü). |
+| `note += ...` | `+=` yazının sonuna ekler. Sadece log için. |
+| `Record(...)` | Kararı kaydet. |
+
+`index` örnekleri (4 nokta varken):
+
+| İçerideki kişi sayısı | Hesap | Doğma noktası |
+|---|---|---|
+| 0 (host geliyor) | 0 % 4 | 0 |
+| 1 (ilk client geliyor) | 1 % 4 | 1 |
+| 4 | 4 % 4 | 0 (başa döner) |
+
+`Position` ve `Rotation` neden `null` olabiliyor? Tipleri `Vector3?` ve `Quaternion?`. Sondaki `?` "boş da olabilir" demek. Boş bırakırsan NGO prefab'ın kendi pozisyonunu kullanır.
+
+### 3) `Reject(response, clientId, reason)`: reddi yazan
+| Satır | Ne demek? |
+|---|---|
+| `response.Approved = false;` | "Giremez." (Zaten varsayılan `false`, ama açıkça yazmak okunurluğu artırır.) |
+| `response.Reason = reason;` | Sebebi yaz. NGO bunu client'a gönderir, client'ta `NetworkManager.DisconnectReason` olur. ConnectionPanel onu `reason='...'` diye Console'a basıyor. |
+| `Record(...)` | Kaydet. |
+
+`CreatePlayerObject` ve `Position` burada yazılmıyor, çünkü reddedilen kişiye oyuncu yaratılmaz.
+
+### 4) `Record(line)`: kaydeden
+NGO'yla ilgisi yok, sadece gözlem için.
+
+| Satır | Ne demek? |
+|---|---|
+| `Debug.Log($"[2.1 Kapı] {line}");` | Console'a yaz. `$"...{x}..."` = süslü parantezin içindeki değeri yazının içine koy. |
+| `decisions.Add(line);` | Paneldeki listeye ekle. |
+| `if (decisions.Count > 6) decisions.RemoveAt(0);` | 6'dan fazlaysa en eskisini (0. sıradaki) sil. Panel taşmasın. |
+
+### Bir örnekle baştan sona
+**Client 1, şifre "1234":** host değil → Kır [2] kapalı → payload 4 bayt, sorun yok → şifre `"1234"`, doğru → içeride 1 kişi var (host), limit 2, yer var → `Approve`: `Approved = true`, oyuncu yaratılsın, index = 1 % 4 = 1 → `Record("client 1: KABUL (şifre='1234', doğma noktası 1)")`. Metot biter, NGO kâğıdı okur ve küpü 1 numaralı noktada yaratır.
+
+**Client 2, şifre "9999":** host değil → Kır [2] kapalı → payload sorun yok → şifre `"9999"`, yanlış → `Reject("Yanlış şifre.")` → `return`. Aşağıdaki kontrollere hiç inilmez. NGO kâğıdı okur, sebebi client'a gönderir ve bağlantıyı keser.
