@@ -2,6 +2,7 @@
 
 > **Modül 2 – Bağlantı ve Oturum** · Sahneler: `Scenes/2_3_Lobby.unity` (**bunu aç**), `2_3_ArenaA`, `2_3_ArenaB`, `2_3_Bonus` · Scriptler: `Scripts/SceneLab.cs`, `SceneBall.cs`, `SceneTag.cs`, `ScenePlayer.cs` · Prefab'lar: `Prefabs/ScenePlayer.prefab`, `Prefabs/SceneBall.prefab`
 > 🇬🇧 English: [README.md](README.md)
+> 📝 Öğrenci notları: [StudentNotes.tr.md](StudentNotes.tr.md)
 
 ## Bu dersin amacı
 Şimdiye kadar her ders tek bir sahnede geçti. Gerçek oyunda lobi, harita 1, harita 2 gibi sahneler arasında geçiş olur. Sahneyi **herkes için aynı anda** değiştirmek gerekir: host Arena A'ya geçerken client lobide kalırsa iki oyuncu farklı dünyalarda olur. Bu derste sunucunun sahneyi değiştirmesini ve client'ların onu otomatik takip etmesini öğreneceksin.

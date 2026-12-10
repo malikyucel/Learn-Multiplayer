@@ -2,6 +2,7 @@
 
 > **Module 2 – Connection & Session** · Scenes: `Scenes/2_3_Lobby.unity` (**open this one**), `2_3_ArenaA`, `2_3_ArenaB`, `2_3_Bonus` · Scripts: `Scripts/SceneLab.cs`, `SceneBall.cs`, `SceneTag.cs`, `ScenePlayer.cs` · Prefabs: `Prefabs/ScenePlayer.prefab`, `Prefabs/SceneBall.prefab`
 > 🇹🇷 Türkçesi: [README.tr.md](README.tr.md)
+> 📝 Student notes (Turkish): [StudentNotes.tr.md](StudentNotes.tr.md)
 
 ## Goal of this lesson
 So far every lesson happened in a single scene. Real games move between scenes: lobby, map 1, map 2. The scene has to change **for everyone at once**: if the host goes to Arena A while the client stays in the lobby, the two players are in different worlds. In this lesson the server changes the scene and the clients follow automatically.
