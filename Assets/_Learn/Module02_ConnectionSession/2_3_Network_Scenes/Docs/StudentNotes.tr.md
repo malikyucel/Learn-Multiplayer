@@ -17,19 +17,32 @@ sunucu: 2_3_Bonus YÜKLENİYOR (Additive)   ← 2. basış: İKİNCİ kopya
 ```
 Platformlar tam aynı yerde olduğu için ekranda **tek bir platform gibi** görünüyor, ama aslında üst üste 4 tane var. Panelde `Yüklü sahneler: 2_3_ArenaB, 2_3_Bonus, 2_3_Bonus, 2_3_Bonus, 2_3_Bonus` yazar.
 
-### 2) Arena değiştirince (Single) hepsi birden gider
-Sonra bir arenaya bastığında Console şunu gösteriyor:
+### 2) "Ben sahne değiştirmedim ama hepsi silindi": panel kaydı (benim hatam)
+Console'da 4. Bonus'tan sonra şu var:
 ```
-'Bonus işareti' despawn oldu    ← 4 kez
-sunucu: 2_3_Bonus KALDIRILIYOR  ← 4 kez
+sunucu: 2_3_ArenaB KALDIRILIYOR
 sunucu: 2_3_ArenaA YÜKLENİYOR (Single)
 ```
-"Sıfırlama" burada oluyor ve bunu **bizim kodumuz değil, NGO yapıyor**. `LoadScene(..., Single)` yeni sahneyi yüklemeden önce Additive eklenmiş bütün sahneleri kaldırıyor. NGO'nun kaynağında `NetworkSceneManager.LoadScene` içinde:
+Yani 5. basışta **Arena A (Single)** butonuna basılmış. Sen bilerek basmadın, fare yine aynı yerdeydi. Ne oldu?
+
+Panelde `Yüklü sahneler: ...` satırı **butonların üstündeydi**. Her Bonus kopyası bu satıra bir `2_3_Bonus` daha ekliyor:
+```
+Yüklü sahneler: 2_3_ArenaB, 2_3_Bonus, 2_3_Bonus, 2_3_Bonus, 2_3_Bonus
+```
+Satır panele sığmayınca ikinci satıra taştı ve altındaki **bütün butonları bir satır aşağı itti**. "Bonus ekle"nin eski yerinde artık bir üst sıra, yani "Arena A (Single)" vardı.
+
+Arena A'dayken bunu yaptığında NGO Arena A'yı **kaldırıp yeniden yükledi**: zemin yine mavi, o yüzden "sahne değişmedi ama Bonus'lar silindi" gibi göründü. (Arena B'deyken olduğunda ise zemin kırmızıdan maviye döner.)
+
+**Düzeltme:** Butonlar artık panelin en üstünde, uzayan yazılar butonların altında. Yazı ne kadar uzarsa uzasın butonlar yerinden oynamaz.
+
+Ders (ağdan bağımsız ama önemli): tıklanan şeylerin yeri, değişen içerikten etkilenmemeli.
+
+### Single neden Bonus'ları siliyor?
+Bu kısım NGO'nun normal davranışı. `LoadScene(..., Single)` yeni sahneyi yüklemeden önce Additive eklenen bütün sahneleri kaldırır. NGO'nun kaynağında `NetworkSceneManager.LoadScene` içinde:
 ```csharp
 MoveObjectsToDontDestroyOnLoad();          // oyuncular ve kalıcı toplar kenara
 UnloadAdditivelyLoadedScenes(sceneEventId); // Additive sahnelerin HEPSİ kalkar
 ```
-README'deki "Single, Additive sahneleri de kaldırır" cümlesi bu.
 
 ### Peki "Bonus çıkar" neden sadece birini kaldırıyor?
 ```csharp

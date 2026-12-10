@@ -151,13 +151,8 @@ namespace Learn.Module02
             GUILayout.BeginArea(new Rect(Screen.width - 430, 10, 420, 470), GUI.skin.box);
             GUILayout.Label("2.3 – Ağ Üzerinden Sahne Yönetimi");
 
-            // Bu pencerede şu an yüklü olan sahneler (DontDestroyOnLoad hariç)
-            var loaded = new List<string>();
-            for (int i = 0; i < SceneManager.sceneCount; i++)
-                loaded.Add(SceneManager.GetSceneAt(i).name);
-            GUILayout.Label($"Aktif sahne: {SceneManager.GetActiveScene().name}");
-            GUILayout.Label($"Yüklü sahneler: {string.Join(", ", loaded)}");
-
+            // Butonlar EN ÜSTTE, sabit yerde. Uzayan yazılar butonların üstünde olsaydı
+            // butonları aşağı iter, aynı yere tıklayınca başka bir butona basılırdı.
             if (nm.IsServer)
             {
                 GUILayout.BeginHorizontal();
@@ -180,6 +175,13 @@ namespace Learn.Module02
                 GUILayout.Label("Sahneleri sadece sunucu değiştirir. Sen takip edersin.");
                 GUILayout.Label("[L] KIR: client olarak Arena B'yi yüklemeyi dene");
             }
+
+            // Bu pencerede şu an yüklü olan sahneler (DontDestroyOnLoad hariç)
+            var loaded = new List<string>();
+            for (int i = 0; i < SceneManager.sceneCount; i++)
+                loaded.Add(SceneManager.GetSceneAt(i).name);
+            GUILayout.Label($"Aktif sahne: {SceneManager.GetActiveScene().name}");
+            GUILayout.Label($"Yüklü sahneler ({loaded.Count}): {string.Join(", ", loaded)}");
 
             if (lastStatus.Length > 0) GUILayout.Label("Son: " + lastStatus);
 
