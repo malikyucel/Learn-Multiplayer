@@ -2,6 +2,22 @@
 
 [Ders](README.tr.md) · [Tüm dersler](../../../README.tr.md)
 
+## Sahne modları nelerdi?
+
+`LoadScene`'e verilen `LoadSceneMode` iki tane:
+
+| Mod | Ne yapar? | Bu derste |
+|---|---|---|
+| **Single** | Açık sahnelerin **hepsini** kaldırır (Additive olanlar dahil), yenisini yükler. | Arena A / Arena B butonları |
+| **Additive** | Mevcut sahneler kalır, yenisi **yanına** eklenir. | Bonus ekle |
+
+Additive eklenen sahneyi kaldırmak için ayrı bir mod yok, `UnloadScene(scene)` kullanılır (Bonus çıkar).
+
+Sahne değişirken objelere ne olur:
+- Oyuncular ve `destroyWithScene: false` ile spawn edilenler (beyaz top) yeni sahneye taşınır.
+- `destroyWithScene: true` olanlar (kırmızı top) ve sahnenin içindeki objeler (işaretler) sahneyle birlikte gider.
+- NetworkManager DontDestroyOnLoad'da olduğu için hiç etkilenmez.
+
 ## "Bonus ekle"ye birden çok basınca ne oluyor?
 
 ### Her basış YENİ bir kopya yükler
