@@ -2,6 +2,7 @@
 
 > **Module 2 – Connection & Session** · Scene: `Scenes/2_4_Player_Names.unity` · Scripts: `Scripts/PlayerCard.cs`, `Scripts/NamePlayer.cs` · Prefab: `Prefabs/NamePlayer.prefab`
 > 🇹🇷 Türkçesi: [README.tr.md](README.tr.md)
+> 📝 Student notes (Turkish): [StudentNotes.tr.md](StudentNotes.tr.md)
 
 ## Goal of this lesson
 So far we've only sent simple things over the network: `int`, `float`, `bool`, `Vector3`. A player's **name** is text. And if we want to send the name and the color **together**, we need our own data type. In this lesson you learn two things:

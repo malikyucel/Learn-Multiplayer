@@ -2,6 +2,7 @@
 
 > **Modül 2 – Bağlantı ve Oturum** · Sahne: `Scenes/2_4_Player_Names.unity` · Scriptler: `Scripts/PlayerCard.cs`, `Scripts/NamePlayer.cs` · Prefab: `Prefabs/NamePlayer.prefab`
 > 🇬🇧 English: [README.md](README.md)
+> 📝 Öğrenci notları: [StudentNotes.tr.md](StudentNotes.tr.md)
 
 ## Bu dersin amacı
 Şimdiye kadar ağdan hep basit şeyler gönderdik: `int`, `float`, `bool`, `Vector3`. Bir oyuncunun **adı** bir yazı. Adı ve rengi **birlikte** göndermek istersek de kendi veri tipimiz gerekiyor. Bu derste iki şey öğreneceksin:
