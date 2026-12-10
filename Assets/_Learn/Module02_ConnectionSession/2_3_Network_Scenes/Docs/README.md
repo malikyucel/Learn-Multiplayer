@@ -106,4 +106,4 @@ Lesson: like spawning (1.7) and ownership (1.8), **changing the scene is the ser
 - Grabbing `Camera.main` once and keeping it: the old camera is destroyed when the scene changes.
 
 ## Previous / Next
-[← 2.2 – Disconnects](../../2_2_Disconnect_Reconnect/Docs/README.md) · Next: 2.4 – Player names: your own data types · [All lessons](../../../README.md)
+[← 2.2 – Disconnects](../../2_2_Disconnect_Reconnect/Docs/README.md) · Next: [2.4 – Player names: your own data types →](../../2_4_Player_Names/Docs/README.md) · [All lessons](../../../README.md)

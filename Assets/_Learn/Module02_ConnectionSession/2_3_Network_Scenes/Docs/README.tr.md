@@ -106,4 +106,4 @@ Ders: Spawn (1.7) ve sahiplik (1.8) gibi, **sahne değiştirmek de sunucunun iş
 - `Camera.main`'i bir kere alıp saklamak: sahne değişince eski kamera yok olur.
 
 ## Önceki / Sonraki
-[← 2.2 – Bağlantı Kopması](../../2_2_Disconnect_Reconnect/Docs/README.tr.md) · Sonraki: 2.4 – Oyuncu adı: kendi veri tiplerin · [Tüm dersler](../../../README.tr.md)
+[← 2.2 – Bağlantı Kopması](../../2_2_Disconnect_Reconnect/Docs/README.tr.md) · Sonraki: [2.4 – Oyuncu adı: kendi veri tiplerin →](../../2_4_Player_Names/Docs/README.tr.md) · [Tüm dersler](../../../README.tr.md)
