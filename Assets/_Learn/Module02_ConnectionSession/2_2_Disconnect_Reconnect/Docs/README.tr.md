@@ -129,4 +129,4 @@ Bitirince **[R]**'ye tekrar bas (kapalı), client'ta elle **Client**'a bas.
 - Sunucudaki `joinCount` ve `banned` sadece bellekte. Host kapanıp açılınca (Play süresince) kalır, ama Play'i durdurunca silinir. Gerçek oyunda bir veritabanında tutulur.
 
 ## Önceki / Sonraki
-[← 2.1 – Connection Approval](../../2_1_Connection_Approval/Docs/README.tr.md) · Sonraki: 2.3 – Ağ üzerinden sahne yönetimi · [Tüm dersler](../../../README.tr.md)
+[← 2.1 – Connection Approval](../../2_1_Connection_Approval/Docs/README.tr.md) · Sonraki: [2.3 – Ağ üzerinden sahne yönetimi →](../../2_3_Network_Scenes/Docs/README.tr.md) · [Tüm dersler](../../../README.tr.md)

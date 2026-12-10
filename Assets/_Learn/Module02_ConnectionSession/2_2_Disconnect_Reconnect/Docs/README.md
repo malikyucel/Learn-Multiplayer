@@ -129,4 +129,4 @@ When you're done, press **[R]** again (off) and press **Client** manually.
 - `joinCount` and `banned` on the server live only in memory. They survive a host restart during Play but are gone when you stop Play. A real game keeps them in a database.
 
 ## Previous / Next
-[← 2.1 – Connection Approval](../../2_1_Connection_Approval/Docs/README.md) · Next: 2.3 – Networked scene management · [All lessons](../../../README.md)
+[← 2.1 – Connection Approval](../../2_1_Connection_Approval/Docs/README.md) · Next: [2.3 – Networked scene management →](../../2_3_Network_Scenes/Docs/README.md) · [All lessons](../../../README.md)
