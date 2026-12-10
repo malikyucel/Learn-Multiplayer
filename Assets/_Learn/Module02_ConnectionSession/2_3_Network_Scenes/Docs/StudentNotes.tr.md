@@ -18,6 +18,40 @@ Sahne değişirken objelere ne olur:
 - `destroyWithScene: true` olanlar (kırmızı top) ve sahnenin içindeki objeler (işaretler) sahneyle birlikte gider.
 - NetworkManager DontDestroyOnLoad'da olduğu için hiç etkilenmez.
 
+## "DontDestroyOnLoad'u kodda bulamadım, silinmeyen objeleri nasıl ekledin?"
+
+Bizim kodumuzda yok, ben eklemedim. `DontDestroyOnLoad`'u **NGO kendisi** çağırıyor, iki yerde. Kaynağı `Library/PackageCache/com.unity.netcode.gameobjects@.../Runtime/` altında.
+
+**1) NetworkManager kendini koruyor** (`Core/NetworkManager.cs`, `OnEnable`):
+```csharp
+if (!NetworkManagerCheckForParent())   // NetworkManager'ın parent'ı yoksa
+{
+    DontDestroyOnLoad(gameObject);      // kendi objesini koru
+}
+```
+NetworkManager objesi korununca üstündeki **bütün bileşenler** de korunur: UnityTransport, ConnectionPanel, SceneLab. O yüzden Lobi kalksa da panel ekranda kalıyor.
+
+**2) Single yüklemede kalıcı objeler kenara alınıyor** (`SceneManagement/NetworkSceneManager.cs`, `MoveObjectsToDontDestroyOnLoad`):
+```csharp
+if (!networkObject.DestroyWithScene)              // "sahneyle gitmesin" denmiş
+{
+    UnityEngine.Object.DontDestroyOnLoad(networkObject.gameObject); // kenara al
+}
+else
+{
+    networkObject.Despawn(...);                    // sahneyle birlikte git
+}
+```
+Bizim kodda bu karara giden tek satır `SceneLab.SpawnBall` içindeki:
+```csharp
+ball.NetworkObject.Spawn(destroyWithScene: !persistent);
+```
+Oyuncular da `DestroyWithScene = false` ile spawn edildiği için aynı yoldan taşınıyor. Yeni sahne yüklenince NGO bu objeleri yeni aktif sahneye geri taşıyor.
+
+**Play'deyken görmek için:** Hierarchy'de en altta **DontDestroyOnLoad** başlığı çıkar, NetworkManager orada durur. Arena değiştirdiğin anda oyuncular ve beyaz top bir anlığına oraya geçer.
+
+Kendi objeni korumak istersen (ör. müzik çalar) aynı şeyi sen de yazabilirsin: `DontDestroyOnLoad(gameObject);`. Ama bu **ağ objeleri için değil**: NetworkObject'lerin sahne geçişini `destroyWithScene` ile NGO'ya bırak.
+
 ## "Bonus ekle"ye birden çok basınca ne oluyor?
 
 ### Her basış YENİ bir kopya yükler
