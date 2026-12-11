@@ -133,4 +133,4 @@ Lesson: OnListChanged only tells you about **changes**, not the starting list. I
 - The client writing to the list: not allowed, it logs an error. Ask the server through an RPC.
 
 ## Previous / Next
-[← 2.4 – Player Names](../../2_4_Player_Names/Docs/README.md) · Next: 3.1 – Server-authoritative movement · [All lessons](../../../README.md)
+[← 2.4 – Player Names](../../2_4_Player_Names/Docs/README.md) · Next: [3.1 – Server-authoritative movement →](../../../Module03_Gameplay/3_1_Server_Authoritative_Movement/Docs/README.md) · [All lessons](../../../README.md)

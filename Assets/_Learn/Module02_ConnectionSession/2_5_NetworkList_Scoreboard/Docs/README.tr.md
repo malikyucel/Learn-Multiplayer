@@ -133,4 +133,4 @@ Ders: OnListChanged sadece **değişiklikleri** söyler, başlangıçtaki listey
 - Client'ın listeye yazması: izin yok, hata verir. Sunucuya RPC ile sor.
 
 ## Önceki / Sonraki
-[← 2.4 – Oyuncu Adı](../../2_4_Player_Names/Docs/README.tr.md) · Sonraki: 3.1 – Sunucu yetkili hareket · [Tüm dersler](../../../README.tr.md)
+[← 2.4 – Oyuncu Adı](../../2_4_Player_Names/Docs/README.tr.md) · Sonraki: [3.1 – Sunucu yetkili hareket →](../../../Module03_Gameplay/3_1_Server_Authoritative_Movement/Docs/README.tr.md) · [Tüm dersler](../../../README.tr.md)
