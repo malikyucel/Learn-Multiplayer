@@ -31,12 +31,12 @@ Step-by-step multiplayer with Unity 6 + Netcode for GameObjects (NGO) 2.14. Each
 | 2.2 | [Disconnects: reasons, timeouts, reconnecting](Module02_ConnectionSession/2_2_Disconnect_Reconnect/Docs/README.md) | ✅ | [Notes](Module02_ConnectionSession/2_2_Disconnect_Reconnect/Docs/StudentNotes.tr.md) |
 | 2.3 | [Networked scene management (NetworkSceneManager)](Module02_ConnectionSession/2_3_Network_Scenes/Docs/README.md) | ✅ | [Notes](Module02_ConnectionSession/2_3_Network_Scenes/Docs/StudentNotes.tr.md) |
 | 2.4 | [Player names: your own data types with `FixedString` and `INetworkSerializable`](Module02_ConnectionSession/2_4_Player_Names/Docs/README.md) | ✅ | [Notes](Module02_ConnectionSession/2_4_Player_Names/Docs/StudentNotes.tr.md) |
-| 2.5 | NetworkList: a scoreboard | ⏳ | – |
+| 2.5 | [NetworkList: a scoreboard](Module02_ConnectionSession/2_5_NetworkList_Scoreboard/Docs/README.md) | ✅ | [Notes](Module02_ConnectionSession/2_5_NetworkList_Scoreboard/Docs/StudentNotes.tr.md) |
 
 ### Module 3 – Gameplay
 | # | Lesson | Status |
 |---|---|---|
-| 3.1 | Server-authoritative movement (sending input via RPC) | 📋 |
+| 3.1 | Server-authoritative movement (sending input via RPC) | ⏳ |
 | 3.2 | Latency and prediction (client prediction / anticipation) | 📋 |
 | 3.3 | NetworkAnimator | 📋 |
 | 3.4 | Physics: NetworkRigidbody | 📋 |

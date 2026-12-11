@@ -114,4 +114,4 @@ Lesson: a FixedString has limited room. When you put user text into it, use **Co
 - Writing the client's card without checking it: empty name, a color number that doesn't exist. The server always checks (2.1).
 
 ## Previous / Next
-[← 2.3 – Networked Scene Management](../../2_3_Network_Scenes/Docs/README.md) · Next: 2.5 – NetworkList: scoreboard · [All lessons](../../../README.md)
+[← 2.3 – Networked Scene Management](../../2_3_Network_Scenes/Docs/README.md) · Next: [2.5 – NetworkList: a scoreboard →](../../2_5_NetworkList_Scoreboard/Docs/README.md) · [All lessons](../../../README.md)

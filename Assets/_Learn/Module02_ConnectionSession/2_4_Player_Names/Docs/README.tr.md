@@ -114,4 +114,4 @@ Ders: FixedString'in yeri sınırlı. Kullanıcının yazdığı bir şeyi koyar
 - Client'tan gelen kartı kontrol etmeden yazmak: boş ad, olmayan bir renk numarası. Sunucu her zaman kontrol eder (2.1).
 
 ## Önceki / Sonraki
-[← 2.3 – Ağ Üzerinden Sahne Yönetimi](../../2_3_Network_Scenes/Docs/README.tr.md) · Sonraki: 2.5 – NetworkList: skor tablosu · [Tüm dersler](../../../README.tr.md)
+[← 2.3 – Ağ Üzerinden Sahne Yönetimi](../../2_3_Network_Scenes/Docs/README.tr.md) · Sonraki: [2.5 – NetworkList: skor tablosu →](../../2_5_NetworkList_Scoreboard/Docs/README.tr.md) · [Tüm dersler](../../../README.tr.md)
