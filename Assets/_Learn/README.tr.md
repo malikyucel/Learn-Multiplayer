@@ -37,7 +37,7 @@ Unity 6 + Netcode for GameObjects (NGO) 2.14 ile adım adım multiplayer. Her de
 | # | Ders | Durum | Notlar |
 |---|---|---|---|
 | 3.1 | [Sunucu yetkili hareket (input'u RPC ile göndermek)](Module03_Gameplay/3_1_Server_Authoritative_Movement/Docs/README.tr.md) | ✅ | [Notlar](Module03_Gameplay/3_1_Server_Authoritative_Movement/Docs/StudentNotes.tr.md) |
-| 3.2 | [Gecikme ve tahmin (client prediction / anticipation)](Module03_Gameplay/3_2_Latency_Prediction/Docs/README.tr.md) | ✅ | [Notlar](Module03_Gameplay/3_2_Latency_Prediction/Docs/StudentNotes.tr.md) |
+| 3.2 | [Gecikme ve tahmin (client prediction / anticipation)](Module03_Gameplay/3_2_Latency_Prediction/Docs/README.tr.md) + 3.2b AnticipatedNetworkTransform ve interpolation | ✅ | [Notlar](Module03_Gameplay/3_2_Latency_Prediction/Docs/StudentNotes.tr.md) |
 | 3.3 | NetworkAnimator | ⏳ | – |
 | 3.4 | Fizik: NetworkRigidbody | 📋 | – |
 | 3.5 | Object pooling (çok sayıda mermi) | 📋 | – |

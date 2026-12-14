@@ -1,6 +1,7 @@
 # 3.2 – Latency and Prediction (Client Prediction)
 
 > **Module 3 – Gameplay** · Scene: `Scenes/3_2_Latency_Prediction.unity` · Scripts: `Scripts/PlayerState.cs`, `Scripts/PredictedPlayer.cs` · Prefab: `Prefabs/PredictedPlayer.prefab`
+> **3.2b** (extra part, same folder) · Scene: `Scenes/3_2b_Anticipation_Interpolation.unity` · Script: `Scripts/AnticipatedCar.cs` · Prefab: `Prefabs/AnticipatedCar.prefab`
 > 🇹🇷 Türkçesi: [README.tr.md](README.tr.md)
 > 📝 Student notes (Turkish): [StudentNotes.tr.md](StudentNotes.tr.md)
 
@@ -44,7 +45,7 @@ NetworkTransform writes the server's position onto the cube every frame. That wo
 - **Other players' cubes:** slide smoothly to the server's position.
 - **The host's own cube:** at the server's position. The host is the server, it needs no prediction.
 
-(NGO also has a ready-made component for this: `AnticipatedNetworkTransform`. We write it ourselves to understand the idea.)
+(NGO also has a ready-made component for this: `AnticipatedNetworkTransform`. We write it ourselves first to understand the idea. The ready-made component is in [3.2b](#32b--anticipatednetworktransform-and-interpolation) below.)
 
 ## How to run
 1. Open `Scenes/3_2_Latency_Prediction.unity`. Press Play. **Host** in the editor, **Client** in the virtual player.
@@ -106,6 +107,93 @@ Lesson: prediction on its own is "trusting the client". Without reconciliation, 
 - Correcting with an instant "teleport": we did it so you can see it. Real games smooth small differences over a few frames and only teleport for big ones.
 - Testing on the host: prediction never runs on the host, it has no delay. Always try on a client.
 - Sending input every tick is traffic (30 RPCs per second). We don't send while standing still. Real games pack several inputs into one packet and send them "unreliable".
+
+---
+
+## 3.2b – AnticipatedNetworkTransform and interpolation
+
+Above we wrote prediction by hand. NGO's ready-made `AnticipatedNetworkTransform` does the same job inside a NetworkTransform. This part shows two questions in one scene:
+
+1. **Driver:** The car moves on the server. How do I drive smoothly without waiting? → **Anticipation**.
+2. **Passenger:** My friend drives, I sit inside. Why does the car look choppy, like low FPS? → **Interpolation**.
+
+### Key ideas
+| Term | In one sentence |
+|---|---|
+| **`AnticipatedNetworkTransform`** | A NetworkTransform that can predict. Authority is still on the server (Authority Mode: Server). |
+| **`AnticipateMove(pos)`** | Client: "The server will put me here soon", and puts the car there **right now**. |
+| **`AuthoritativeState`** | The last position the server sent. The gray ghost [G] shows it. |
+| **`PreviousAnticipatedState`** | Where the car was on screen just before the server update arrived. |
+| **`OnReanticipate(rtt)`** | Called when a new server position arrives. NGO **first** puts the car at the server position. If you do nothing here, it stays there (a snap). `rtt` = round-trip time. |
+| **`Smooth(from, to, duration)`** | Slide between two states over a duration. Interpolation uses this. |
+| **Tick 10** | In this scene the NetworkManager Tick Rate is **10**, lowered to exaggerate the effect: positions arrive only 10 times per second. |
+
+### Flow
+```
+Driver (client, own car):
+  Every frame:   W held → AnticipateMove(pos + step) → car moves NOW. Write the step to "history".
+                 When input changes → SubmitInputRpc(input) → the server moves the car (like 3.1).
+  Server update (OnReanticipate):
+                 NGO put the car at the server position. But that position is OLD (rtt behind).
+                 new guess = server position + my steps from the last rtt (the server hasn't seen them yet)
+                 AnticipateMove(new guess) → the car keeps going, no jump back.
+
+Passenger (client, someone else's car):
+  Server update (OnReanticipate):
+     [I] off: do nothing → car snaps to the new position → 10 jumps per second = looks like 10 FPS
+     [I] on:  Smooth(previous pos, new pos, 1 tick) → every frame fills the gap → smooth
+```
+
+The driver part is the same idea as "replay pending inputs" in 3.2. The only difference: inputs are counted by **time** ("my steps in the last rtt seconds"), not by seq number.
+
+### How to run
+1. Open `Scenes/3_2b_Anticipation_Interpolation.unity`. Press Play. **Host** in the editor, **Client** in the virtual player.
+2. Each car label shows `10/sn`: how many times per second that car's position reaches you.
+
+### Experiment 1: Passenger
+1. In the **client**, press **[C]**: the passenger camera sticks to the host's car.
+2. Turn interpolation **off** with **[I]**. Drive with WASD in the **host**.
+3. The client view is choppy: the car jumps 10 times per second. The panel shows your screen at 60+ FPS but positions arrive 10 times per second. The camera is attached to the car, so the whole view jumps.
+4. Turn **[I]** back **on**: the same 10 updates, but the car slides between them. The view is smooth.
+5. Show the ghost with **[G]**: with interpolation on, the car is slightly **behind** the ghost. That's the price: showing up to 1 tick (100 ms) in the past to smooth it.
+
+### Experiment 2: Driver (anticipation)
+1. In the **client**, keep **[C]** off. Turn on the 300 ms fake lag with **[L]**.
+2. Turn anticipation **off** with **[P]** and drive: the car starts late, moves in steps (only when a server position arrives), stops late. Like 3.1.
+3. Turn **[P]** **on**: the car moves the moment you press. The gray ghost (server position) follows behind and catches up when you stop.
+4. In the panel, `ileri bakış` (look-ahead) ≈ 300 ms + rtt: how far ahead the guess moves the server position. `son hata` (last error) stays small (a few cm).
+
+### Break it
+Turn re-anticipation off: `OnReanticipate` does nothing.
+
+1. In the client, **[L]** on, **[P]** on. Press **[K]**: `Yeniden tahmin: KAPALI (KIR)`.
+2. Stand still, then press W: the car starts right away but jumps about **2 m back** at the first server update.
+3. Keep driving: the car is now just ahead of the ghost, i.e. 300 ms **behind**. Prediction exists but is wasted.
+4. **Release** W: the car doesn't stop; it drives about 2 m more by itself. The server is still processing the inputs in flight.
+5. Why: on every update NGO puts the car at the (old) server position. If we don't add back "the steps it hasn't seen yet", the guess is wiped each time.
+6. Turn **[K]** back on: the jump at start and the slide after release are gone.
+
+Lesson: `AnticipatedNetworkTransform` does **not keep** your prediction. Every server update wipes it. Rebuilding it in `OnReanticipate` is your job.
+
+### Code tour
+**`AnticipatedCar.cs`**
+- `Update` (server): moves every car with its last input. The position is computed only on the server. The client guess is only "on screen" and corrected every update, so a fixed tick isn't required here.
+- `OwnerClientUpdate` (driver client): RPC when input changes, then `AnticipateMove` and writes the step to `history`.
+- `OnReanticipate`:
+  - Owner: `server position + steps from the last (rtt + lag + half a tick)`. Small errors are halved (smooth), big ones snap.
+  - Others: if [I] is on, `Smooth(PreviousAnticipatedState, AuthoritativeState, 1 tick)`.
+- `LateUpdate`: if [C] is on, sticks the camera to someone else's car.
+
+**Prefab**: `AnticipatedCar.prefab` = NetworkObject + `AnticipatedNetworkTransform` (Authority Mode **Server**, Interpolate **off**, rotation/scale sync off) + `AnticipatedCar`.
+
+### Pitfalls
+- Turning on NetworkTransform's own Interpolate on an `AnticipatedNetworkTransform`: it fights the prediction. That's why it's hidden in the Inspector. Smooth with `Smooth` instead.
+- Leaving `OnReanticipate` empty while calling `AnticipateMove` every frame: the Break step (jump back, running behind).
+- Waiting for `OnReanticipate` on the server: it's only called on clients. The server is already the authority.
+- Interpolation isn't free: you always see others slightly in the past. That's why shooters let the server "look back in time" to check hits (lag compensation).
+- Lowering the tick cuts traffic but pushes interpolation further back. We used 10 so you can see it. Normally 30-60.
+
+---
 
 ## Previous / Next
 [← 3.1 – Server-Authoritative Movement](../../3_1_Server_Authoritative_Movement/Docs/README.md) · Next: 3.3 – NetworkAnimator · [All lessons](../../../README.md)

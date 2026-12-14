@@ -59,6 +59,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Learn/Module03_Gameplay/3_2_Latency_Prediction/Scenes/3_2_Latency_Prediction.unity
     guid: 61804a07fc2478746bb6f04cfd434c04
+  - enabled: 1
+    path: Assets/_Learn/Module03_Gameplay/3_2_Latency_Prediction/Scenes/3_2b_Anticipation_Interpolation.unity
+    guid: f93f9d20c8a904e4ba13a43fee099c48
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
