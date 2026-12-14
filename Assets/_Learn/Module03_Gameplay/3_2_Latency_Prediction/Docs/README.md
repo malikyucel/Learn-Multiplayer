@@ -66,10 +66,12 @@ You can turn [L] off. While walking on the client, press **[X]** and **keep walk
 - Lost inputs never come back. Once the server processes a higher number, the client drops them from the list and recalculates without them. That's the rubber band from the driving story.
 
 ### Experiment 3: A client that doesn't know about the mud
-Keep **[L]** on, then press **[M]** to set "client knows the mud" to **hayır** (no). Walk through the mud.
-- The cube tries to go fast in the mud, then keeps getting pulled back. It stutters forward.
-- `Düzeltme sayısı` (correction count) in the panel climbs fast.
-- Press **[M]** to set it back to **evet** (yes): it walks slowly but **smoothly** in the mud, and the correction count stops climbing.
+Keep **[L]** on, then press **[M]** to set "client knows the mud" to **hayır** (no). Walk into the mud.
+- The cube **still slows down**. That's correct! The client's prediction has no mud, but reconciliation ties the cube to the server's position every tick. The server knows the mud, so the cube moves at the server's speed, which is slow. You can't outrun the server.
+- To see the difference, press W **inside the mud**, then **release** it: the cube slides forward, then gets **pulled back** about 1 m. The client predicted "I went at full speed", the server said "you were in mud, you couldn't go that far".
+- `Düzeltme sayısı` (correction count) in the panel goes up every tick while you walk in the mud, and `son düzeltme` (last correction) gets bigger.
+- Press **[M]** to set it back to **evet** (yes) and try the same: when you release, the cube stops where it is, no pull-back. The correction count doesn't climb in the mud.
+- The clearest proof that [M] really changes the prediction is in Break it: with reconciliation off, the client doesn't slow down in the mud at all.
 
 Lesson: the prediction is only right if it runs **the same code** as the server. If the client doesn't know something the server knows (mud, a wall, a speed change), every answer brings a correction.
 
@@ -97,7 +99,7 @@ Lesson: prediction on its own is "trusting the client". Without reconciliation, 
 **Prefab**: `PredictedPlayer.prefab` has **no** NetworkTransform.
 
 ## Pitfalls
-- Using **different** code or a different `dt` in the prediction than on the server: every answer brings a correction and the cube jitters (Experiment 3).
+- Using **different** code or a different `dt` in the prediction than on the server: every answer brings a correction, and the cube gets pulled back when you stop (Experiment 3).
 - Moving in `Update` with `Time.deltaTime`: every machine runs at a different FPS, so the server can't reach the same result. Use a fixed tick.
 - Putting a NetworkTransform on a predicted cube: the server's position overwrites the prediction every frame.
 - Skipping reconciliation: desync (Break it).

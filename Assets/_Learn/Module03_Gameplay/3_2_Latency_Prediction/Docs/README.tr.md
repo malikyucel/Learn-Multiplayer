@@ -66,10 +66,12 @@ Client'ta **[L]** ile 300 ms yapay gecikmeyi aç.
 - Kaybolan girdiler bir daha gelmez. Sunucu daha büyük numaralı bir girdi işleyince client onları listeden atar, onlarsız tekrar hesaplar. Senin araba hikayendeki geri atılma budur.
 
 ### Deney 3: Çamuru bilmeyen client
-Client'ta **[L]** açık olsun, sonra **[M]** ile "client çamuru biliyor"u **hayır** yap. Çamurun içinden yürü.
-- Küp çamurda hızlı gitmeye çalışır, sonra sürekli geri çekilir. Takılarak, titreyerek ilerler.
-- Panelde `Düzeltme sayısı` hızla artar.
-- **[M]** ile tekrar **evet** yap: çamurda yavaş ama **pürüzsüz** yürür, düzeltme sayısı artmaz.
+Client'ta **[L]** açık olsun, sonra **[M]** ile "client çamuru biliyor"u **hayır** yap. Çamura gir.
+- Küp çamurda **yine yavaşlar**. Bu doğru! Client tahmininde çamur yok, ama düzeltme her tick küpü sunucunun yerine bağlıyor. Sunucu çamuru bildiği için küp sunucunun hızıyla, yani yavaş ilerliyor. Sunucuyu geçemiyorsun.
+- Farkı görmek için **çamurun içinde** W'ye bas, sonra **bırak**: küp ileri kayar, sonra yaklaşık 1 m **geri çekilir**. Client "tam hızla gittim" diye tahmin etmişti, sunucu "çamurdaydın, o kadar gidemedin" dedi.
+- Panelde `Düzeltme sayısı` çamurda yürürken her tick artar, `son düzeltme` büyür.
+- **[M]** ile tekrar **evet** yap ve aynısını dene: bırakınca küp olduğu yerde durur, geri çekilme yok. Çamurda düzeltme sayısı artmaz.
+- [M]'nin tahmini gerçekten değiştirdiğini en net Kır adımında görürsün: düzeltme kapalıyken client çamurda hiç yavaşlamaz.
 
 Ders: Tahmin ancak sunucuyla **aynı kodu** çalıştırırsa doğru çıkar. Sunucunun bildiği bir şeyi (çamur, duvar, hız değişikliği) client bilmiyorsa her cevapta düzeltme gelir.
 
@@ -97,7 +99,7 @@ Ders: Tahmin tek başına "client'a güvenmek"tir. Düzeltme olmadan sunucu yetk
 **Prefab**: `PredictedPlayer.prefab`'da NetworkTransform **yok**.
 
 ## Tuzaklar
-- Tahminde sunucudan **farklı** kod ya da farklı `dt` kullanmak: her cevapta düzeltme gelir, küp titrer (Deney 3).
+- Tahminde sunucudan **farklı** kod ya da farklı `dt` kullanmak: her cevapta düzeltme gelir, durunca küp geri çekilir (Deney 3).
 - Hareketi `Update`'te `Time.deltaTime` ile yapmak: her bilgisayarın FPS'i farklı, sunucu aynı sonucu bulamaz. Sabit tick kullan.
 - Tahmin edilen küpe NetworkTransform koymak: sunucunun yeri her kare tahminin üstüne yazılır.
 - Düzeltme yapmamak: desync (Kır adımı).
