@@ -38,8 +38,8 @@ Step-by-step multiplayer with Unity 6 + Netcode for GameObjects (NGO) 2.14. Each
 |---|---|---|---|
 | 3.1 | [Server-authoritative movement (sending input via RPC)](Module03_Gameplay/3_1_Server_Authoritative_Movement/Docs/README.md) | ✅ | [Notes](Module03_Gameplay/3_1_Server_Authoritative_Movement/Docs/StudentNotes.tr.md) |
 | 3.2 | [Latency and prediction (client prediction / anticipation)](Module03_Gameplay/3_2_Latency_Prediction/Docs/README.md) + 3.2b AnticipatedNetworkTransform and interpolation | ✅ | [Notes](Module03_Gameplay/3_2_Latency_Prediction/Docs/StudentNotes.tr.md) |
-| 3.3 | NetworkAnimator | ⏳ | – |
-| 3.4 | Physics: NetworkRigidbody | 📋 | – |
+| 3.3 | [NetworkAnimator](Module03_Gameplay/3_3_NetworkAnimator/Docs/README.md) | ✅ | [Notes](Module03_Gameplay/3_3_NetworkAnimator/Docs/StudentNotes.tr.md) |
+| 3.4 | Physics: NetworkRigidbody | ⏳ | – |
 | 3.5 | Object pooling (lots of bullets) | 📋 | – |
 
 ### Module 4 – Playing Over the Internet (Unity Gaming Services)

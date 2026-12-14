@@ -196,4 +196,4 @@ Ders: `AnticipatedNetworkTransform` tahmini **saklamaz**. Her sunucu cevabında 
 ---
 
 ## Önceki / Sonraki
-[← 3.1 – Sunucu Yetkili Hareket](../../3_1_Server_Authoritative_Movement/Docs/README.tr.md) · Sonraki: 3.3 – NetworkAnimator · [Tüm dersler](../../../README.tr.md)
+[← 3.1 – Sunucu Yetkili Hareket](../../3_1_Server_Authoritative_Movement/Docs/README.tr.md) · Sonraki: [3.3 – NetworkAnimator →](../../3_3_NetworkAnimator/Docs/README.tr.md) · [Tüm dersler](../../../README.tr.md)

@@ -196,4 +196,4 @@ Lesson: `AnticipatedNetworkTransform` does **not keep** your prediction. Every s
 ---
 
 ## Previous / Next
-[← 3.1 – Server-Authoritative Movement](../../3_1_Server_Authoritative_Movement/Docs/README.md) · Next: 3.3 – NetworkAnimator · [All lessons](../../../README.md)
+[← 3.1 – Server-Authoritative Movement](../../3_1_Server_Authoritative_Movement/Docs/README.md) · Next: [3.3 – NetworkAnimator →](../../3_3_NetworkAnimator/Docs/README.md) · [All lessons](../../../README.md)
