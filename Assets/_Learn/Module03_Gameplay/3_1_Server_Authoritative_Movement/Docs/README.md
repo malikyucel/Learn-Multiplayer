@@ -94,4 +94,4 @@ Lesson: even with authority on the server, if the server **doesn't check** the c
 - Testing on the host and thinking "there's no lag": the host's delay is always zero. Always try from a client too.
 
 ## Previous / Next
-[← 2.5 – NetworkList: a Scoreboard](../../../Module02_ConnectionSession/2_5_NetworkList_Scoreboard/Docs/README.md) · Next: 3.2 – Latency and prediction · [All lessons](../../../README.md)
+[← 2.5 – NetworkList: a Scoreboard](../../../Module02_ConnectionSession/2_5_NetworkList_Scoreboard/Docs/README.md) · Next: [3.2 – Latency and prediction →](../../3_2_Latency_Prediction/Docs/README.md) · [All lessons](../../../README.md)

@@ -94,4 +94,4 @@ Ders: Yetki sunucuda olsa bile sunucu client'tan gelen girdiyi **kontrol etmezse
 - Host'ta test edip "gecikme yok" sanmak: host'un gecikmesi her zaman sıfır. Her zaman client tarafından da dene.
 
 ## Önceki / Sonraki
-[← 2.5 – NetworkList: Skor Tablosu](../../../Module02_ConnectionSession/2_5_NetworkList_Scoreboard/Docs/README.tr.md) · Sonraki: 3.2 – Gecikme ve tahmin · [Tüm dersler](../../../README.tr.md)
+[← 2.5 – NetworkList: Skor Tablosu](../../../Module02_ConnectionSession/2_5_NetworkList_Scoreboard/Docs/README.tr.md) · Sonraki: [3.2 – Gecikme ve tahmin →](../../3_2_Latency_Prediction/Docs/README.tr.md) · [Tüm dersler](../../../README.tr.md)
