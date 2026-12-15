@@ -102,4 +102,4 @@ Ders: Ağda görünmesini istediğin her şey **ağdan geçmeli**. Animator'a do
 - Her kare değişen bir float (örneğin tam hız değeri 0.37, 0.38...) her kare ağa gider. Gerekmiyorsa yuvarla ya da sadece önemli değişimi yaz.
 
 ## Önceki / Sonraki
-[← 3.2 – Gecikme ve Tahmin](../../3_2_Latency_Prediction/Docs/README.tr.md) · Sonraki: 3.4 – Fizik: NetworkRigidbody · [Tüm dersler](../../../README.tr.md)
+[← 3.2 – Gecikme ve Tahmin](../../3_2_Latency_Prediction/Docs/README.tr.md) · Sonraki: [3.4 – Fizik: NetworkRigidbody →](../../3_4_NetworkRigidbody/Docs/README.tr.md) · [Tüm dersler](../../../README.tr.md)

@@ -102,4 +102,4 @@ Lesson: anything that should be visible on the network must **go through the net
 - A float that changes every frame (e.g. exact speed 0.37, 0.38...) is sent every frame. Round it or only write meaningful changes if you don't need it.
 
 ## Previous / Next
-[← 3.2 – Latency and Prediction](../../3_2_Latency_Prediction/Docs/README.md) · Next: 3.4 – Physics: NetworkRigidbody · [All lessons](../../../README.md)
+[← 3.2 – Latency and Prediction](../../3_2_Latency_Prediction/Docs/README.md) · Next: [3.4 – Physics: NetworkRigidbody →](../../3_4_NetworkRigidbody/Docs/README.md) · [All lessons](../../../README.md)
