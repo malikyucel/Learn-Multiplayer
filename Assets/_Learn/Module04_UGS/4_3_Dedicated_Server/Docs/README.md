@@ -39,11 +39,11 @@ In this lesson:
 |---|---|---|
 | Extra install | None | Unity Hub > Add modules > **Windows Dedicated Server Build Support** |
 | Window / graphics | None (turned off by arguments) | None (not included) |
-| Size | Includes graphics, shaders, audio (~130 MB) | Those are stripped, smaller |
+| Size | Includes graphics, shaders, audio (129 MB) | Those are stripped (120 MB in this project) |
 | Same exe can be a client | **Yes** | No, server only |
 | Menu | **Learn > 4.3 Build Windows (server + client)** | **Learn > 4.3 Build Windows Dedicated Server (modül gerekli)** |
 
-The module isn't installed on this computer, so the lesson uses the first way. The code works the same for both (`ServerBootstrap` recognizes both).
+The lesson starts with the first way (no module needed). The second way is in the **"What to look at in a Dedicated Server build"** section below. The code works the same for both (`ServerBootstrap` recognizes both).
 
 ## How to run
 1. Menu **Learn > 4.3 Build Windows (server + client)**. The build takes a few minutes. When it's done the `Builds/4_3_Windows` folder opens.
@@ -83,6 +83,25 @@ The module isn't installed on this computer, so the lesson uses the first way. T
 3. **Task Manager** (Ctrl+Shift+Esc) → `LearnMultiplayer.exe`: high CPU usage. Compare with the normal `Server.bat`: almost zero.
 4. Why: in a game with a screen, the frame rate is usually limited by the display (vSync). A server with no screen has no such limit, so the Update loop spins as fast as it can. Spinning that fast doesn't make the game better: NGO only sends `TickRate` packets per second anyway (default 30).
 5. In real life one machine runs dozens of servers. If one eats a whole core, the others slow down, and the rented server bill goes up. Lesson: **always set `Application.targetFrameRate` on a server**, usually equal to the TickRate.
+
+## What to look at in a Dedicated Server build
+After installing the module (Unity Hub > Add modules > **Windows Dedicated Server Build Support**, then **restart Unity**), use the menu **Learn > 4.3 Build Windows Dedicated Server (modül gerekli)**. The build goes to `Builds/4_3_DedicatedServer`. Start it with **Server.bat**. Results measured in this project:
+
+| | Normal build (`-batchmode -nographics`) | Dedicated Server build |
+|---|---|---|
+| First log line | `batchmode=True grafik=Null dedicated build=False` | `batchmode=True grafik=Null dedicated build=True` (**True**) |
+| Starting | **Must** pass `-batchmode -nographics` | Opens without a window even with no arguments. It's a console program. |
+| Total size | 129 MB | 120 MB |
+| Texture files (`*.resS`) | ~7.4 MB | **None** (stripped) |
+| With no frame cap (`-nocap`) | ~32,000 frames/s | ~38,000 frames/s. **Dedicated Server doesn't cap the frame rate either.** |
+
+Key points:
+1. **The size difference is small in this project.** What gets stripped is graphics and audio data (textures, shaders, sounds). Here the textures are a few MB. Most of the rest is the engine (`UnityPlayer.dll` ~35 MB) and C# code (`Managed` ~39 MB, all packages included). In a real game textures and audio are gigabytes. Then the difference is huge: the server starts faster and uses less RAM.
+2. **`targetFrameRate` is still your job.** The Dedicated Server target doesn't cap frames automatically (measured: ~38,000 frames/s). The setting in `ServerBootstrap` is required.
+3. **Split code with `UNITY_SERVER`.** Code inside `#if UNITY_SERVER ... #endif` goes **only** into the server build, code inside `#if !UNITY_SERVER` only into the client. Use it to keep server-only checks (cheat validation, secret settings) out of the client build entirely. Code that isn't in the player's exe can't be read or modified.
+4. **Server and client are now two separate builds.** The Dedicated Server exe can't be opened as a client. Players get the normal build; the server machine gets the Dedicated Server build.
+5. **The same port can't be opened twice.** While preparing this lesson a server was already running on 7777, and the new one said `StartServer BAŞARISIZ` (failed). With `-port 7778` it worked. Several servers on one machine = a different port for each.
+6. At startup you may see `Built-in Resource Error: dereference potentially before ...` lines. Harmless warnings because the graphics data was stripped.
 
 ## Code tour
 **`ServerBootstrap.cs`** (on the NetworkManager object, next to ConnectionPanel)

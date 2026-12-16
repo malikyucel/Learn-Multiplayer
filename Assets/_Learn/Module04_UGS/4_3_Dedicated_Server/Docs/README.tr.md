@@ -39,11 +39,11 @@ Bu derste:
 |---|---|---|
 | Ekstra kurulum | Yok | Unity Hub > Add modules > **Windows Dedicated Server Build Support** |
 | Pencere / grafik | Yok (argümanlarla kapatılıyor) | Yok (zaten yok) |
-| Boyut | Grafik, shader, ses dahil (~130 MB) | Bunlar atılır, daha küçük |
+| Boyut | Grafik, shader, ses dahil (129 MB) | Bunlar atılır (bu projede 120 MB) |
 | Aynı exe client olur mu | **Evet** | Hayır, sadece sunucu |
 | Menü | **Learn > 4.3 Build Windows (server + client)** | **Learn > 4.3 Build Windows Dedicated Server (modül gerekli)** |
 
-Bu bilgisayarda modül kurulu değil, o yüzden ders birinci yolla anlatılıyor. Kod ikisinde de aynı çalışır (`ServerBootstrap` ikisini de tanır).
+Ders önce birinci yolla anlatılıyor (modül gerekmez). İkinci yol en alttaki **"Dedicated Server build'inde neye bakmalı"** bölümünde. Kod ikisinde de aynı çalışır (`ServerBootstrap` ikisini de tanır).
 
 ## Nasıl çalıştırılır
 1. Menüden **Learn > 4.3 Build Windows (server + client)**. Build birkaç dakika sürer. Bitince `Builds/4_3_Windows` klasörü açılır.
@@ -83,6 +83,25 @@ Bu bilgisayarda modül kurulu değil, o yüzden ders birinci yolla anlatılıyor
 3. **Görev Yöneticisi** (Ctrl+Shift+Esc) → `LearnMultiplayer.exe`: CPU kullanımı yüksek. Normal `Server.bat` ile karşılaştır: neredeyse sıfır.
 4. Neden: Ekranlı oyunda kare sayısını genelde ekran (vSync) sınırlar. Ekransız sunucuda bu sınır yok, Update döngüsü olabildiğince hızlı döner. Bu kadar sık dönmek oyunu daha iyi yapmaz: NGO zaten saniyede `TickRate` kadar (varsayılan 30) paket gönderir.
 5. Gerçek hayatta bir makinede onlarca sunucu çalışır. Biri bütün çekirdeği yerse diğerleri yavaşlar, kiralık sunucu faturası da artar. Ders: sunucuda **`Application.targetFrameRate`'i mutlaka ayarla**, genelde TickRate ile aynı.
+
+## Dedicated Server build'inde neye bakmalı
+Modülü kurduktan sonra (Unity Hub > Add modules > **Windows Dedicated Server Build Support**, ardından **Unity'yi yeniden aç**) menüden **Learn > 4.3 Build Windows Dedicated Server (modül gerekli)**. Build `Builds/4_3_DedicatedServer` klasörüne gider. **Server.bat** ile aç. Bu projede ölçülen sonuçlar:
+
+| | Normal build (`-batchmode -nographics`) | Dedicated Server build |
+|---|---|---|
+| Log ilk satır | `batchmode=True grafik=Null dedicated build=False` | `batchmode=True grafik=Null dedicated build=True` (**True**) |
+| Başlatma | `-batchmode -nographics` yazmak **zorunda** | Argümansız da penceresiz açılır. Konsol programıdır. |
+| Toplam boyut | 129 MB | 120 MB |
+| Doku dosyaları (`*.resS`) | ~7.4 MB | **Yok** (atıldı) |
+| Kare sınırı yokken (`-nocap`) | ~32.000 kare/sn | ~38.000 kare/sn. **Dedicated Server da kare sınırı koymaz.** |
+
+Bakılacak önemli noktalar:
+1. **Boyut farkı bu projede küçük.** Atılan şey grafik ve ses verisi (dokular, shader'lar, sesler). Burada dokular birkaç MB. Geri kalanın çoğu motor (`UnityPlayer.dll` ~35 MB) ve C# kodu (`Managed` ~39 MB, bütün paketler dahil). Gerçek bir oyunda dokular ve sesler GB'larca olur. Fark o zaman çok büyür, sunucu daha hızlı açılır, daha az RAM yer.
+2. **`targetFrameRate` yine senin işin.** Dedicated Server hedefi kare sınırını otomatik koymuyor (ölçüm: ~38.000 kare/sn). `ServerBootstrap`'taki ayar şart.
+3. **`UNITY_SERVER` ile kodu ayır.** `#if UNITY_SERVER ... #endif` içindeki kod **sadece** sunucu build'ine girer, `#if !UNITY_SERVER` içindeki kod sadece client'a. Sunucuya özel kontrolleri (hile denetimi, gizli ayarlar) client build'ine hiç koymamak için kullanılır. Client'ın elindeki exe'de olmayan kod okunamaz, değiştirilemez.
+4. **Sunucu ve client artık iki ayrı build.** Dedicated Server exe'si client olarak açılamaz. Oyuncuya normal build gider, sunucu makinesine Dedicated Server build'i.
+5. **Aynı port iki kez açılamaz.** Bu ders hazırlanırken 7777'de zaten bir sunucu açıktı, yenisi `StartServer BAŞARISIZ` dedi. `-port 7778` ile açılınca çalıştı. Bir makinede birden çok sunucu = her birine farklı port.
+6. Açılışta `Built-in Resource Error: dereference potentially before ...` satırları görünebilir. Grafik verisi atıldığı için çıkan zararsız uyarılar.
 
 ## Kod turu
 **`ServerBootstrap.cs`** (NetworkManager nesnesinde, ConnectionPanel'in yanında)
