@@ -94,4 +94,4 @@ StartHost ── connect outward ──────────────►  
 - Relay isn't free, it's **quota-based**: usage above a monthly amount is paid. A lesson is far below the quota.
 
 ## Previous / Next
-[← 3.5 – Object Pooling](../../../Module03_Gameplay/3_5_Object_Pooling/Docs/README.md) · Next: 4.2 – Lobby / Sessions · [All lessons](../../../README.md)
+[← 3.5 – Object Pooling](../../../Module03_Gameplay/3_5_Object_Pooling/Docs/README.md) · Next: [4.2 – Lobby / Sessions →](../../4_2_Sessions/Docs/README.md) · [All lessons](../../../README.md)

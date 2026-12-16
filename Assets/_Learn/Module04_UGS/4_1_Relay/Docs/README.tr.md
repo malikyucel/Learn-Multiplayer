@@ -94,4 +94,4 @@ StartHost ── dışarı doğru bağlan ──────────►  ◄
 - Relay ücretsiz değil, **kotalı**: aylık belli bir kullanımın üstü ücretli. Ders için kotanın çok altındasın.
 
 ## Önceki / Sonraki
-[← 3.5 – Object Pooling](../../../Module03_Gameplay/3_5_Object_Pooling/Docs/README.tr.md) · Sonraki: 4.2 – Lobby / Sessions · [Tüm dersler](../../../README.tr.md)
+[← 3.5 – Object Pooling](../../../Module03_Gameplay/3_5_Object_Pooling/Docs/README.tr.md) · Sonraki: [4.2 – Lobby / Sessions →](../../4_2_Sessions/Docs/README.tr.md) · [Tüm dersler](../../../README.tr.md)

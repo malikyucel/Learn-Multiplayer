@@ -74,6 +74,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Learn/Module04_UGS/4_1_Relay/Scenes/4_1_Relay.unity
     guid: 27e17e251b8bcbe42b745f42b9371eed
+  - enabled: 1
+    path: Assets/_Learn/Module04_UGS/4_2_Sessions/Scenes/4_2_Sessions.unity
+    guid: b54cd7c2c1c8a7147a3bcd99dc3fdd20
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

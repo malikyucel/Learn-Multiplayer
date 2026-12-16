@@ -46,5 +46,5 @@ Step-by-step multiplayer with Unity 6 + Netcode for GameObjects (NGO) 2.14. Each
 | # | Lesson | Status | Notes |
 |---|---|---|---|
 | 4.1 | [Relay: connect over the internet without opening ports](Module04_UGS/4_1_Relay/Docs/README.md) | ✅ | [Notes](Module04_UGS/4_1_Relay/Docs/StudentNotes.tr.md) |
-| 4.2 | Lobby / Sessions: create and join rooms | ⏳ | – |
-| 4.3 | Dedicated server build | 📋 | – |
+| 4.2 | [Lobby / Sessions: create and join rooms](Module04_UGS/4_2_Sessions/Docs/README.md) | ✅ | [Notes](Module04_UGS/4_2_Sessions/Docs/StudentNotes.tr.md) |
+| 4.3 | Dedicated server build | ⏳ | – |
