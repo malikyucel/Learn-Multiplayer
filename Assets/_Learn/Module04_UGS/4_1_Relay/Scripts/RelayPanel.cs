@@ -89,7 +89,12 @@ namespace Learn.Module04
                 transport.SetRelayServerData(allocation.ToRelayServerData(Protocol));
                 relayInfo = $"Relay sunucusu: {allocation.RelayServer.IpV4}:{allocation.RelayServer.Port}  bölge: {allocation.Region}";
 
-                nm.StartHost();
+                if (!nm.StartHost())
+                {
+                    joinCode = "";
+                    status = "StartHost BAŞARISIZ. Relay'den yer alındı ama transport açılamadı. Console'daki kırmızı hataya bak.";
+                    return;
+                }
                 status = "Host başladı. Kodu arkadaşına ver.";
                 Log($"Host Relay ile başladı. Katılma kodu: {joinCode}  ({relayInfo})");
             }
@@ -98,7 +103,7 @@ namespace Learn.Module04
                 status = "HOST HATASI: " + e.Message;
                 Debug.LogError("[4.1] " + e);
             }
-            busy = false;
+            finally { busy = false; }
         }
 
         // ---------- 3. Client: kodla katıl ----------
@@ -126,7 +131,11 @@ namespace Learn.Module04
                 }
 
                 connectStart = Time.realtimeSinceStartup;
-                nm.StartClient();
+                if (!nm.StartClient())
+                {
+                    status = "StartClient BAŞARISIZ. Relay'e katılındı ama transport açılamadı. Console'daki kırmızı hataya bak.";
+                    return;
+                }
                 status = "Client başladı, bağlanıyor...";
             }
             catch (RelayServiceException e) when (e.Reason == RelayExceptionReason.JoinCodeNotFound)
@@ -139,7 +148,7 @@ namespace Learn.Module04
                 status = "KATILMA HATASI: " + e.Message;
                 Debug.LogError("[4.1] " + e);
             }
-            busy = false;
+            finally { busy = false; }
         }
 
         // ---------- Ekran ----------
