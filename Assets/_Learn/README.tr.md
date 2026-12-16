@@ -43,8 +43,8 @@ Unity 6 + Netcode for GameObjects (NGO) 2.14 ile adım adım multiplayer. Her de
 | 3.5 | [Object pooling (çok sayıda mermi)](Module03_Gameplay/3_5_Object_Pooling/Docs/README.tr.md) | ✅ | [Notlar](Module03_Gameplay/3_5_Object_Pooling/Docs/StudentNotes.tr.md) |
 
 ### Modül 4 – İnternet Üzerinden Oynamak (Unity Gaming Services)
-| # | Ders | Durum |
-|---|---|---|
-| 4.1 | Relay: port açmadan internetten bağlanmak | ⏳ |
-| 4.2 | Lobby / Sessions: oda kurmak ve katılmak | 📋 |
-| 4.3 | Dedicated server build | 📋 |
+| # | Ders | Durum | Notlar |
+|---|---|---|---|
+| 4.1 | [Relay: port açmadan internetten bağlanmak](Module04_UGS/4_1_Relay/Docs/README.tr.md) | ✅ | [Notlar](Module04_UGS/4_1_Relay/Docs/StudentNotes.tr.md) |
+| 4.2 | Lobby / Sessions: oda kurmak ve katılmak | ⏳ | – |
+| 4.3 | Dedicated server build | 📋 | – |

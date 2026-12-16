@@ -43,8 +43,8 @@ Step-by-step multiplayer with Unity 6 + Netcode for GameObjects (NGO) 2.14. Each
 | 3.5 | [Object pooling (lots of bullets)](Module03_Gameplay/3_5_Object_Pooling/Docs/README.md) | ✅ | [Notes](Module03_Gameplay/3_5_Object_Pooling/Docs/StudentNotes.tr.md) |
 
 ### Module 4 – Playing Over the Internet (Unity Gaming Services)
-| # | Lesson | Status |
-|---|---|---|
-| 4.1 | Relay: connect over the internet without opening ports | ⏳ |
-| 4.2 | Lobby / Sessions: create and join rooms | 📋 |
-| 4.3 | Dedicated server build | 📋 |
+| # | Lesson | Status | Notes |
+|---|---|---|---|
+| 4.1 | [Relay: connect over the internet without opening ports](Module04_UGS/4_1_Relay/Docs/README.md) | ✅ | [Notes](Module04_UGS/4_1_Relay/Docs/StudentNotes.tr.md) |
+| 4.2 | Lobby / Sessions: create and join rooms | ⏳ | – |
+| 4.3 | Dedicated server build | 📋 | – |

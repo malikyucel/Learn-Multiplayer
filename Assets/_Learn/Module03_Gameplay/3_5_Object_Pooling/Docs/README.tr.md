@@ -96,4 +96,4 @@ Ders: Havuzdan gelen nesne temiz bir sayfa değil. `OnNetworkSpawn`'da her şeyi
 - Her şeyi havuzlamak: oyuncular gibi nadiren yaratılan nesneler için gereksiz karmaşa. Havuz çok sık ve çok sayıda yaratılan şeyler içindir: mermi, efekt, hasar yazısı.
 
 ## Önceki / Sonraki
-[← 3.4 – Fizik: NetworkRigidbody](../../3_4_NetworkRigidbody/Docs/README.tr.md) · Sonraki: 4.1 – Relay · [Tüm dersler](../../../README.tr.md)
+[← 3.4 – Fizik: NetworkRigidbody](../../3_4_NetworkRigidbody/Docs/README.tr.md) · Sonraki: [4.1 – Relay →](../../../Module04_UGS/4_1_Relay/Docs/README.tr.md) · [Tüm dersler](../../../README.tr.md)

@@ -96,4 +96,4 @@ Lesson: an object from the pool isn't a clean slate. Reset everything in `OnNetw
 - Pooling everything: for rarely created objects like players it's needless complexity. Pools are for things created often and in large numbers: bullets, effects, damage numbers.
 
 ## Previous / Next
-[← 3.4 – Physics: NetworkRigidbody](../../3_4_NetworkRigidbody/Docs/README.md) · Next: 4.1 – Relay · [All lessons](../../../README.md)
+[← 3.4 – Physics: NetworkRigidbody](../../3_4_NetworkRigidbody/Docs/README.md) · Next: [4.1 – Relay →](../../../Module04_UGS/4_1_Relay/Docs/README.md) · [All lessons](../../../README.md)
