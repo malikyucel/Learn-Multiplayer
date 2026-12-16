@@ -47,4 +47,4 @@ Unity 6 + Netcode for GameObjects (NGO) 2.14 ile adım adım multiplayer. Her de
 |---|---|---|---|
 | 4.1 | [Relay: port açmadan internetten bağlanmak](Module04_UGS/4_1_Relay/Docs/README.tr.md) | ✅ | [Notlar](Module04_UGS/4_1_Relay/Docs/StudentNotes.tr.md) |
 | 4.2 | [Lobby / Sessions: oda kurmak ve katılmak](Module04_UGS/4_2_Sessions/Docs/README.tr.md) | ✅ | [Notlar](Module04_UGS/4_2_Sessions/Docs/StudentNotes.tr.md) |
-| 4.3 | Dedicated server build | ⏳ | – |
+| 4.3 | [Dedicated server build](Module04_UGS/4_3_Dedicated_Server/Docs/README.tr.md) | ✅ | [Notlar](Module04_UGS/4_3_Dedicated_Server/Docs/StudentNotes.tr.md) |

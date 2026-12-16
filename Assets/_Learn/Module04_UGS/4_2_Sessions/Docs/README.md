@@ -93,4 +93,4 @@ CreateSessionAsync(Name, 4, .WithRelayNetwork())
 - Not giving profiles in Multiplayer Play Mode: both windows are the same player, and you get an "already in this session" kind of error.
 
 ## Previous / Next
-[← 4.1 – Relay](../../4_1_Relay/Docs/README.md) · Next: 4.3 – Dedicated server build · [All lessons](../../../README.md)
+[← 4.1 – Relay](../../4_1_Relay/Docs/README.md) · Next: [4.3 – Dedicated server build →](../../4_3_Dedicated_Server/Docs/README.md) · [All lessons](../../../README.md)

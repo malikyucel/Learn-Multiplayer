@@ -93,4 +93,4 @@ CreateSessionAsync(Name, 4, .WithRelayNetwork())
 - Multiplayer Play Mode'da profil vermemek: iki pencere aynı oyuncu olur, "zaten bu odadasın" hatası alırsın.
 
 ## Önceki / Sonraki
-[← 4.1 – Relay](../../4_1_Relay/Docs/README.tr.md) · Sonraki: 4.3 – Dedicated server build · [Tüm dersler](../../../README.tr.md)
+[← 4.1 – Relay](../../4_1_Relay/Docs/README.tr.md) · Sonraki: [4.3 – Dedicated server build →](../../4_3_Dedicated_Server/Docs/README.tr.md) · [Tüm dersler](../../../README.tr.md)
