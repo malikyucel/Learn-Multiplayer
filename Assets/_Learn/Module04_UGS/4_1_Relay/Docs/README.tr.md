@@ -90,6 +90,7 @@ StartHost ── dışarı doğru bağlan ──────────►  ◄
 - Host ile client'ın farklı protokol seçmesi (biri `dtls`, diğeri `udp`): bağlanamazlar. İkisi aynı olmalı.
 - Multiplayer Play Mode'da profil vermemek: iki pencere **aynı** anonim hesapla girer. Gerçek oyunda her bilgisayar ayrı olduğu için sorun olmaz, ama testte karışıklık çıkarır.
 - Relay ile **Server** (host'suz) başlatmak da mümkün ama o zaman sunucu da Relay'e bağlanan bir bilgisayardır. Gerçek "dedicated server" için 4.3.
+- Paketi kurduktan sonra `Burst failed to compile the function pointer SendCallback` hatası: paket Burst'ü de yükseltti, Unity yeni Burst'ü editör **yeniden açılınca** yükler. Kod gelir (Relay çalışır) ama transport açılamaz. Çözüm: Unity'yi kapat aç.
 - Relay ücretsiz değil, **kotalı**: aylık belli bir kullanımın üstü ücretli. Ders için kotanın çok altındasın.
 
 ## Önceki / Sonraki

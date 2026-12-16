@@ -90,6 +90,7 @@ StartHost ── connect outward ──────────────►  
 - Host and client picking different protocols (one `dtls`, the other `udp`): they can't connect. Both must match.
 - Not giving profiles in Multiplayer Play Mode: both windows sign in with the **same** anonymous account. In a real game each computer is separate so it's fine, but it causes confusion when testing.
 - Starting a **Server** (no host) with Relay is possible too, but then the server is just another computer connecting to Relay. For a real "dedicated server" see 4.3.
+- After installing the package, `Burst failed to compile the function pointer SendCallback`: the package also upgraded Burst, and Unity only loads the new Burst after an editor **restart**. You get a code (Relay works) but the transport can't open. Fix: close and reopen Unity.
 - Relay isn't free, it's **quota-based**: usage above a monthly amount is paid. A lesson is far below the quota.
 
 ## Previous / Next
