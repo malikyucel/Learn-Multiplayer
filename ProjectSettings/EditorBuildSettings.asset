@@ -68,6 +68,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Learn/Module03_Gameplay/3_4_NetworkRigidbody/Scenes/3_4_NetworkRigidbody.unity
     guid: 4d27ce4b1921cb4479f9c3dbecdf42c9
+  - enabled: 1
+    path: Assets/_Learn/Module03_Gameplay/3_5_Object_Pooling/Scenes/3_5_Object_Pooling.unity
+    guid: 1a8aaaadbff9a6247ab73265740e552d
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

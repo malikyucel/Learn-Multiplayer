@@ -95,4 +95,4 @@ Lesson: physics needs one referee. If everyone simulates on their own (gray ball
 - Many physics objects = many NetworkTransform updates. Resting balls send nothing, but if they all move, traffic grows.
 
 ## Previous / Next
-[← 3.3 – NetworkAnimator](../../3_3_NetworkAnimator/Docs/README.md) · Next: 3.5 – Object pooling · [All lessons](../../../README.md)
+[← 3.3 – NetworkAnimator](../../3_3_NetworkAnimator/Docs/README.md) · Next: [3.5 – Object pooling →](../../3_5_Object_Pooling/Docs/README.md) · [All lessons](../../../README.md)

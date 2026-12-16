@@ -40,11 +40,11 @@ Unity 6 + Netcode for GameObjects (NGO) 2.14 ile adım adım multiplayer. Her de
 | 3.2 | [Gecikme ve tahmin (client prediction / anticipation)](Module03_Gameplay/3_2_Latency_Prediction/Docs/README.tr.md) + 3.2b AnticipatedNetworkTransform ve interpolation | ✅ | [Notlar](Module03_Gameplay/3_2_Latency_Prediction/Docs/StudentNotes.tr.md) |
 | 3.3 | [NetworkAnimator](Module03_Gameplay/3_3_NetworkAnimator/Docs/README.tr.md) | ✅ | [Notlar](Module03_Gameplay/3_3_NetworkAnimator/Docs/StudentNotes.tr.md) |
 | 3.4 | [Fizik: NetworkRigidbody](Module03_Gameplay/3_4_NetworkRigidbody/Docs/README.tr.md) | ✅ | [Notlar](Module03_Gameplay/3_4_NetworkRigidbody/Docs/StudentNotes.tr.md) |
-| 3.5 | Object pooling (çok sayıda mermi) | ⏳ | – |
+| 3.5 | [Object pooling (çok sayıda mermi)](Module03_Gameplay/3_5_Object_Pooling/Docs/README.tr.md) | ✅ | [Notlar](Module03_Gameplay/3_5_Object_Pooling/Docs/StudentNotes.tr.md) |
 
 ### Modül 4 – İnternet Üzerinden Oynamak (Unity Gaming Services)
 | # | Ders | Durum |
 |---|---|---|
-| 4.1 | Relay: port açmadan internetten bağlanmak | 📋 |
+| 4.1 | Relay: port açmadan internetten bağlanmak | ⏳ |
 | 4.2 | Lobby / Sessions: oda kurmak ve katılmak | 📋 |
 | 4.3 | Dedicated server build | 📋 |

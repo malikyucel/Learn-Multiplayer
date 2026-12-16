@@ -95,4 +95,4 @@ Ders: Fizikte tek bir hakem olmalı. Herkes kendi hesaplarsa (gri top) dünyalar
 - Çok sayıda fizik nesnesi = çok sayıda NetworkTransform güncellemesi. Duran toplar güncelleme göndermez, ama hepsi hareket ederse trafik artar.
 
 ## Önceki / Sonraki
-[← 3.3 – NetworkAnimator](../../3_3_NetworkAnimator/Docs/README.tr.md) · Sonraki: 3.5 – Object pooling · [Tüm dersler](../../../README.tr.md)
+[← 3.3 – NetworkAnimator](../../3_3_NetworkAnimator/Docs/README.tr.md) · Sonraki: [3.5 – Object pooling →](../../3_5_Object_Pooling/Docs/README.tr.md) · [Tüm dersler](../../../README.tr.md)
