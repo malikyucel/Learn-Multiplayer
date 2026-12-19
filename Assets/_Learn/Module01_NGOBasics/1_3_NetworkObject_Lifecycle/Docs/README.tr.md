@@ -2,6 +2,7 @@
 
 > **Modül 1 – NGO Temelleri** · Sahne: `Scenes/1_3_NetworkObject_Lifecycle.unity` · Script: `Scripts/LifecycleLogger.cs` · Prefab: `Prefabs/LifecyclePlayer.prefab`
 > 🇬🇧 English: [README.md](README.md)
+> 📝 Öğrenci notları: [StudentNotes.tr.md](StudentNotes.tr.md)
 
 ## Bu dersin amacı
 Bir GameObject'i **ağ nesnesi** yapan şeyin ne olduğunu ve ağ bilgilerinin (sahip, sunucu/client) yaşam döngüsünün **hangi anında** geçerli hâle geldiğini anlamak.

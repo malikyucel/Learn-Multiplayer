@@ -2,6 +2,7 @@
 
 > **Module 1 – NGO Basics** · Scene: `Scenes/1_1_NetworkManager_StartModes.unity` · Script: `_Shared/Scripts/ConnectionPanel.cs`
 > 🇹🇷 Türkçesi: [README.tr.md](README.tr.md)
+> 📝 Student notes (Turkish): [StudentNotes.tr.md](StudentNotes.tr.md)
 
 ## Goal of this lesson
 Start a network session in Netcode for GameObjects (NGO) and **see what actually happens** when you press Host, Server or Client.

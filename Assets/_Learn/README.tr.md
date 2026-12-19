@@ -8,14 +8,16 @@ Unity 6 + Netcode for GameObjects (NGO) 2.14 ile adım adım multiplayer. Her de
 
 **Öğrenci notları:** Her dersin `Docs/StudentNotes.tr.md` dosyasında, ders sırasında sorulan sorular ve cevapları var. Aşağıdaki tabloda "Notlar" sütunundan açabilirsin.
 
+> **Not:** Ben de yeni öğreniyorum. Dersler Claude yardımıyla hazırlandı ve her birini kendim test ettim. Hata görürseniz bir Issue açarak bildirirseniz düzeltirim.
+
 ## Durum
 ✅ bitti · ⏳ sıradaki · 📋 plan (değişebilir)
 
 ### Modül 1 – NGO Temelleri
 | # | Ders | Durum | Notlar |
 |---|---|---|---|
-| 1.1 | [NetworkManager ve Başlatma Modları](Module01_NGOBasics/1_1_NetworkManager_StartModes/Docs/README.tr.md) | ✅ | – |
-| 1.3 | [NetworkObject ve Yaşam Döngüsü](Module01_NGOBasics/1_3_NetworkObject_Lifecycle/Docs/README.tr.md) | ✅ | – |
+| 1.1 | [NetworkManager ve Başlatma Modları](Module01_NGOBasics/1_1_NetworkManager_StartModes/Docs/README.tr.md) | ✅ | [Notlar](Module01_NGOBasics/1_1_NetworkManager_StartModes/Docs/StudentNotes.tr.md) |
+| 1.3 | [NetworkObject ve Yaşam Döngüsü](Module01_NGOBasics/1_3_NetworkObject_Lifecycle/Docs/README.tr.md) | ✅ | [Notlar](Module01_NGOBasics/1_3_NetworkObject_Lifecycle/Docs/StudentNotes.tr.md) |
 | 1.4 | [Sahiplik Bayrakları ve Oyuncu Hareketi](Module01_NGOBasics/1_4_Ownership_PlayerMovement/Docs/README.tr.md) | ✅ | [Notlar](Module01_NGOBasics/1_4_Ownership_PlayerMovement/Docs/StudentNotes.tr.md) |
 | 1.5 | [NetworkVariable](Module01_NGOBasics/1_5_NetworkVariable/Docs/README.tr.md) | ✅ | [Notlar](Module01_NGOBasics/1_5_NetworkVariable/Docs/StudentNotes.tr.md) |
 | 1.6 | [RPC](Module01_NGOBasics/1_6_RPC/Docs/README.tr.md) | ✅ | [Notlar](Module01_NGOBasics/1_6_RPC/Docs/StudentNotes.tr.md) |

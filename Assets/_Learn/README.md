@@ -8,14 +8,16 @@ Step-by-step multiplayer with Unity 6 + Netcode for GameObjects (NGO) 2.14. Each
 
 **Student notes:** each lesson's `Docs/StudentNotes.tr.md` holds the questions asked during the lesson and their answers (in Turkish). Open them from the "Notes" column below.
 
+> **Note:** I'm still learning too. The lessons were made with the help of Claude, and I tested each one myself. If you spot a mistake, please open an Issue and I'll fix it.
+
 ## Status
 ✅ done · ⏳ next · 📋 planned (may change)
 
 ### Module 1 – NGO Basics
 | # | Lesson | Status | Notes |
 |---|---|---|---|
-| 1.1 | [NetworkManager & Start Modes](Module01_NGOBasics/1_1_NetworkManager_StartModes/Docs/README.md) | ✅ | – |
-| 1.3 | [NetworkObject & Lifecycle](Module01_NGOBasics/1_3_NetworkObject_Lifecycle/Docs/README.md) | ✅ | – |
+| 1.1 | [NetworkManager & Start Modes](Module01_NGOBasics/1_1_NetworkManager_StartModes/Docs/README.md) | ✅ | [Notes](Module01_NGOBasics/1_1_NetworkManager_StartModes/Docs/StudentNotes.tr.md) |
+| 1.3 | [NetworkObject & Lifecycle](Module01_NGOBasics/1_3_NetworkObject_Lifecycle/Docs/README.md) | ✅ | [Notes](Module01_NGOBasics/1_3_NetworkObject_Lifecycle/Docs/StudentNotes.tr.md) |
 | 1.4 | [Ownership Flags & Player Movement](Module01_NGOBasics/1_4_Ownership_PlayerMovement/Docs/README.md) | ✅ | [Notes](Module01_NGOBasics/1_4_Ownership_PlayerMovement/Docs/StudentNotes.tr.md) |
 | 1.5 | [NetworkVariable](Module01_NGOBasics/1_5_NetworkVariable/Docs/README.md) | ✅ | [Notes](Module01_NGOBasics/1_5_NetworkVariable/Docs/StudentNotes.tr.md) |
 | 1.6 | [RPC](Module01_NGOBasics/1_6_RPC/Docs/README.md) | ✅ | [Notes](Module01_NGOBasics/1_6_RPC/Docs/StudentNotes.tr.md) |

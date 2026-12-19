@@ -2,6 +2,7 @@
 
 > **Module 1 – NGO Basics** · Scene: `Scenes/1_3_NetworkObject_Lifecycle.unity` · Script: `Scripts/LifecycleLogger.cs` · Prefab: `Prefabs/LifecyclePlayer.prefab`
 > 🇹🇷 Türkçesi: [README.tr.md](README.tr.md)
+> 📝 Student notes (Turkish): [StudentNotes.tr.md](StudentNotes.tr.md)
 
 ## Goal of this lesson
 Understand what makes a GameObject a **network object**, and **when** network information (owner, server/client) becomes valid in its lifecycle.

@@ -2,6 +2,7 @@
 
 > **Modül 1 – NGO Temelleri** · Sahne: `Scenes/1_1_NetworkManager_StartModes.unity` · Script: `_Shared/Scripts/ConnectionPanel.cs`
 > 🇬🇧 English: [README.md](README.md)
+> 📝 Öğrenci notları: [StudentNotes.tr.md](StudentNotes.tr.md)
 
 ## Bu dersin amacı
 Netcode for GameObjects (NGO) ile bir ağ oturumu başlatmak ve Host, Server ya da Client'a basınca **gerçekte ne olduğunu görmek**.

@@ -12,15 +12,15 @@
 - [1.5 – NetworkVariable](../../1_5_NetworkVariable/Docs/README.tr.md) ve [1.6 – RPC](../../1_6_RPC/Docs/README.tr.md).
 
 ## Temel fikirler
-| Terim | Tek cümleyle |
-|---|---|
-| **ChangeOwnership(clientId)** | Nesnenin sahibini değiştirir. **Sadece sunucu** çağırabilir. |
-| **RemoveOwnership()** | Sahipliği sunucuya geri verir. Yine sadece sunucu. |
-| **OnGainedOwnership()** | Sadece **yeni sahibin** makinesinde çalışır: "bu artık benim". |
-| **OnLostOwnership()** | Sadece **eski sahibin** makinesinde çalışır: "bu artık benim değil". |
-| **OnOwnershipChanged(eski, yeni)** | **Herkeste** çalışır: sahip değişti. |
-| **NetworkObjectReference** | Bir ağ nesnesini RPC ile göndermenin yolu. Nesnenin kendisi değil, "hangi nesne" bilgisi gider. Sunucu `TryGet` ile kendi kopyasını bulur. |
-| **In-scene placed** | Sahneye önceden konmuş NetworkObject. Sunucu başlayınca kendiliğinden spawn olur, sahibi sunucudur. Bu dersteki kutular böyle. |
+| Terim                              | Tek cümleyle                                                                                                                               |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| **ChangeOwnership(clientId)**      | Nesnenin sahibini değiştirir. **Sadece sunucu** çağırabilir.                                                                               |
+| **RemoveOwnership()**              | Sahipliği sunucuya geri verir. Yine sadece sunucu.                                                                                         |
+| **OnGainedOwnership()**            | Sadece **yeni sahibin** makinesinde çalışır: "bu artık benim".                                                                             |
+| **OnLostOwnership()**              | Sadece **eski sahibin** makinesinde çalışır: "bu artık benim değil".                                                                       |
+| **OnOwnershipChanged(eski, yeni)** | **Herkeste** çalışır: sahip değişti.                                                                                                       |
+| **NetworkObjectReference**         | Bir ağ nesnesini RPC ile göndermenin yolu. Nesnenin kendisi değil, "hangi nesne" bilgisi gider. Sunucu `TryGet` ile kendi kopyasını bulur. |
+| **In-scene placed**                | Sahneye önceden konmuş NetworkObject. Sunucu başlayınca kendiliğinden spawn olur, sahibi sunucudur. Bu dersteki kutular böyle.             |
 
 ### Akış: client kutu alıyor
 ```
